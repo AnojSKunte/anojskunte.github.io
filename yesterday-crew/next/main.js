@@ -28,7 +28,7 @@ function frame(now) {
   if (!v.panel && !hold) { acc += dt; while (acc >= YC.DT) { acc -= YC.DT; g.step(dir()); if (g.mode !== 'rewind' && g.n % 15 === 0) g.checkGoal(); } events(); }
   if (finT > 0 && !v.panel && (finT -= dt) <= 0) { v.panel = { kind: 'fin' }; YP.happy(); au.play({ e: 'season' }); save(); }
   if ((saveT += dt) > 10) { saveT = 0; save(); }
-  state(); au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
+  state(); au.farm = g.s.farm; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
 }
 function events() {
   var q = g.ev; g.ev = []; for (var i = 0; i < q.length; i++) { var e = q[i]; v.on(e); au.play(e); if (e.e === 'rewind') { save(); if (g.s.day > 8) rest(); } else if (e.e === 'open' || e.e === 'season') { YP.happy(); save(); } else if (e.e === 'goal' && e.hat) v.newHat = true; else if (e.e === 'giant' && e.n >= 8 && !g.s.fin) { g.s.fin = 1; finT = 2.2; } }
