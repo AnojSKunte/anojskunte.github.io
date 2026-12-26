@@ -13,34 +13,34 @@ function row(x, y, n, dx, dy, m) { var a = []; for (var i = 0; i < n; i++) a.pus
 function cat() { return Array.prototype.concat.apply([], arguments); }
 
 var FARMS = [
-  { id: 'berry', name: 'Berry Patch', cost: 0, v: 1, kind: 'berry', home: { x: 800, y: 470 },
-    land: [[110, 110, 1380, 700]], rocks: [[560, 640, 46], [1090, 280, 52]],
-    fruit: cat(cluster(620, 380, 5, 62), cluster(1000, 560, 5, 62), cluster(800, 210, 6, 70), cluster(420, 560, 6, 72), cluster(1290, 330, 7, 80, 2), cluster(260, 680, 6, 66, 2), cluster(800, 720, 5, 60)),
-    giants: [{ x: 330, y: 270, n: 2, v: 14 }, { x: 1300, y: 670, n: 4, v: 70 }], tip: 'Some fruit is too big for one of you.' },
-  { id: 'isles', name: 'Twin Isles', cost: 450, v: 6, kind: 'pear', home: { x: 420, y: 490 },
+  { id: 'berry', name: 'Berry Patch', need: 50, v: 1, kind: 'berry', home: { x: 800, y: 450 }, view: [200, 50, 1200, 770],
+    land: [[230, 150, 1140, 600]], rocks: [[985, 640, 40]],
+    fruit: cat(cluster(500, 285, 5, 56), cluster(1090, 290, 5, 56), cluster(790, 655, 5, 56), cluster(1235, 565, 6, 62)),
+    giants: [{ x: 540, y: 530, n: 2, v: 12 }, { x: 800, y: 235, n: 3, v: 20 }], tip: 'Some fruit is too big for one of you.' },
+  { id: 'isles', name: 'Twin Isles', need: 180, v: 6, kind: 'pear', home: { x: 420, y: 490 },
     land: [[90, 120, 690, 690], [980, 120, 530, 690]], rocks: [[250, 640, 44]],
     bridges: [{ id: 0, r: [760, 420, 240, 110] }], buttons: [{ x: 640, y: 230, id: 0 }, { x: 1100, y: 220, id: 0 }],
     fruit: cat(cluster(250, 300, 6, 70), cluster(560, 690, 5, 60), row(330, 200, 4, 60, 0), cluster(1180, 480, 7, 80, 3), cluster(1390, 260, 6, 66, 3), cluster(1350, 680, 7, 78, 3)),
     giants: [{ x: 1100, y: 690, n: 2, v: 60 }, { x: 200, y: 480, n: 3, v: 48 }], tip: 'Stand on the button and the bridge stays out. Then let tomorrow-you cross.' },
-  { id: 'goose', name: 'Goose Meadow', cost: 12000, v: 40, kind: 'plum', home: { x: 240, y: 460 },
+  { id: 'goose', name: 'Goose Meadow', need: 600, v: 40, kind: 'plum', home: { x: 240, y: 460 },
     land: [[100, 110, 1400, 700]], rocks: [[620, 460, 50], [1010, 240, 46], [1010, 690, 46]],
     geese: [{ a: [480, 180], b: [480, 740], s: 0, p: 5 }, { a: [820, 740], b: [820, 180], s: 0, p: 4 }, { a: [1180, 180], b: [1180, 740], s: 0.4, p: 3.4 }],
     fruit: cat(cluster(340, 230, 5, 60), cluster(340, 700, 5, 60), cluster(650, 260, 6, 66, 2), cluster(650, 660, 6, 66, 2), cluster(1000, 460, 7, 76, 3), cluster(1370, 260, 7, 72, 5), cluster(1370, 680, 7, 72, 5)),
     giants: [{ x: 1370, y: 460, n: 3, v: 190 }, { x: 640, y: 160, n: 5, v: 260 }], tip: 'Geese are rude. Time your walk between them.' },
-  { id: 'windy', name: 'Windy Ridge', cost: 240000, v: 420, kind: 'orange', home: { x: 800, y: 680 },
+  { id: 'windy', name: 'Windy Ridge', need: 350, v: 420, kind: 'orange', home: { x: 800, y: 680 },
     land: [[520, 540, 560, 280], [90, 110, 330, 700], [1180, 110, 330, 700], [520, 90, 560, 250]],
     bridges: [{ id: 0, r: [410, 620, 120, 100] }, { id: 1, r: [1070, 620, 120, 100] }, { id: 2, r: [750, 330, 100, 220] }],
     buttons: [{ x: 620, y: 740, id: 0 }, { x: 980, y: 740, id: 1 }, { x: 250, y: 200, id: 2 }, { x: 1350, y: 200, id: 2 }],
     wind: [{ r: [90, 330, 330, 210], x: 0, y: 150 }, { r: [1180, 330, 330, 210], x: 0, y: 150 }],
-    fruit: cat(cluster(650, 610, 5, 50), cluster(950, 610, 5, 50), cluster(250, 670, 7, 76, 3), cluster(1350, 670, 7, 76, 3), cluster(330, 200, 4, 48, 4), cluster(1270, 200, 4, 48, 4), cluster(660, 210, 7, 70, 7), cluster(940, 210, 7, 70, 7)),
+    fruit: cat(cluster(650, 610, 5, 50, 2), cluster(950, 610, 5, 50, 2), cluster(250, 670, 7, 76, 4), cluster(1350, 670, 7, 76, 4), cluster(330, 200, 4, 48, 4), cluster(1270, 200, 4, 48, 4), cluster(660, 210, 7, 70, 7), cluster(940, 210, 7, 70, 7)),
     giants: [{ x: 160, y: 440, n: 3, v: 240 }, { x: 1440, y: 440, n: 3, v: 240 }, { x: 800, y: 160, n: 4, v: 600 }], tip: 'Two bridges, then a third. You will need a whole week of you.' },
-  { id: 'night', name: 'Night Grove', cost: 3.2e6, v: 3200, kind: 'glow', dark: true, home: { x: 800, y: 460 },
+  { id: 'night', name: 'Night Grove', need: 700, v: 3200, kind: 'glow', dark: true, home: { x: 800, y: 460 },
     land: [[110, 110, 1380, 700]], rocks: [[800, 270, 44], [560, 460, 40], [1040, 460, 40]],
     lamps: [{ x: 480, y: 230, id: 0 }, { x: 1120, y: 230, id: 1 }, { x: 800, y: 730, id: 2 }],
     fruit: cat(cluster(680, 600, 4, 46), cluster(920, 600, 4, 46),
       cluster(270, 300, 8, 90, 4).map(lit(0)), cluster(1330, 300, 8, 90, 4).map(lit(1)), cluster(400, 690, 7, 70, 4).map(lit(2)), cluster(1200, 690, 7, 70, 4).map(lit(2))),
     giants: [{ x: 230, y: 540, n: 4, v: 160 }, { x: 1380, y: 540, n: 5, v: 260 }], tip: 'Glowcaps only open while someone stands at their lamp.' },
-  { id: 'big', name: 'Big Harvest', cost: 3e8, v: 30000, kind: 'pumpkin', home: { x: 800, y: 460 },
+  { id: 'big', name: 'Big Harvest', need: 2500, v: 30000, kind: 'pumpkin', home: { x: 800, y: 460 },
     land: [[90, 100, 1420, 720]], rocks: [],
     geese: [{ a: [250, 460], b: [600, 460], s: 0, p: 4 }, { a: [1350, 460], b: [1000, 460], s: 0, p: 4 }],
     fruit: cat(cluster(800, 260, 6, 60), cluster(800, 680, 6, 60), cluster(500, 330, 5, 54, 2), cluster(1100, 600, 5, 54, 2)),
@@ -50,7 +50,7 @@ function lit(id) { return function (f) { f.lamp = id; return f; }; }
 
 /* ---------- upgrades ---------- */
 var UPS = [
-  { id: 'crew', name: 'Crew', max: 10, base: 15, g: 3.3, desc: function (l) { return (2 + l) + ' yesterdays'; } },
+  { id: 'crew', name: 'Crew', max: 10, base: 15, g: 3.3, desc: function (l) { return (7 + l) + ' past yous'; } },
   { id: 'basket', name: 'Basket', max: 16, base: 10, g: 2.5, desc: function (l) { return 'carry ' + (4 + l); } },
   { id: 'speed', name: 'Boots', max: 12, base: 14, g: 2.9, desc: function (l) { return '+' + l * 8 + '% speed'; } },
   { id: 'value', name: 'Recipe', max: 999, base: 25, g: 2.05, desc: function (l) { return 'x' + (1 + l * 0.3).toFixed(1) + ' price'; } },
@@ -60,17 +60,17 @@ var UPS = [
 
 /* ---------- goals: the tutorial, then things to aim at ---------- */
 var GOALS = [
-  { t: 'Pick 3 berries', k: 'pick', n: 3 }, { t: 'Drop them at the cart', k: 'deliver', n: 3 },
+  { t: 'Pick 3 fruit', k: 'pick', n: 3 }, { t: 'Drop them at the cart', k: 'deliver', n: 3 },
   { t: 'Finish your first day', k: 'days', n: 1 }, { t: 'Lift a giant with yesterday-you', k: 'giant', n: 1, hat: 1 },
-  { t: 'Buy any upgrade', k: 'buy', n: 1 }, { t: 'Have 3 yesterdays working', k: 'crew', n: 3 },
-  { t: 'Earn 100 in one day', k: 'best', n: 100 }, { t: 'Open Twin Isles', k: 'farms', n: 2, hat: 2 },
+  { t: 'Buy any upgrade', k: 'buy', n: 1 }, { t: 'Have 3 past yous working', k: 'crew', n: 3 },
+  { t: 'Earn 100 in one day', k: 'best', n: 100 }, { t: 'Reach Twin Isles', k: 'farms', n: 2, hat: 2 },
   { t: 'Deliver 10 fruit from over a bridge', k: 'bridge', n: 10 }, { t: 'Lift something that needs 4 of you', k: 'g4', n: 1, hat: 3 },
-  { t: 'Have 6 yesterdays on one farm', k: 'crew', n: 6 }, { t: 'Open Goose Meadow', k: 'farms', n: 3, hat: 4 },
+  { t: 'Have 6 past yous on one farm', k: 'crew', n: 6 }, { t: 'Reach Goose Meadow', k: 'farms', n: 3, hat: 4 },
   { t: 'Deliver 200 fruit yourself', k: 'deliver', n: 200 }, { t: 'Catch 5 golden fruit', k: 'gold', n: 5, hat: 5 },
-  { t: 'Lift something that needs 5 of you', k: 'g5', n: 1 }, { t: 'Open Windy Ridge', k: 'farms', n: 4, hat: 6 },
-  { t: 'Have 9 yesterdays on one farm', k: 'crew', n: 9 }, { t: 'Work 100 days', k: 'days', n: 100 },
-  { t: 'Open Night Grove', k: 'farms', n: 5, hat: 7 }, { t: 'Lift 60 giants', k: 'giant', n: 60 },
-  { t: 'Catch 25 golden fruit', k: 'gold', n: 25, hat: 8 }, { t: 'Open Big Harvest', k: 'farms', n: 6 },
+  { t: 'Lift something that needs 5 of you', k: 'g5', n: 1 }, { t: 'Reach Windy Ridge', k: 'farms', n: 4, hat: 6 },
+  { t: 'Have 9 past yous on one farm', k: 'crew', n: 9 }, { t: 'Work 100 days', k: 'days', n: 100 },
+  { t: 'Reach Night Grove', k: 'farms', n: 5, hat: 7 }, { t: 'Lift 60 giants', k: 'giant', n: 60 },
+  { t: 'Catch 25 golden fruit', k: 'gold', n: 25, hat: 8 }, { t: 'Reach Big Harvest', k: 'farms', n: 6 },
   { t: 'Lift something that needs 8 of you', k: 'g8', n: 1, hat: 9 }, { t: 'Start a new season', k: 'season', n: 1, hat: 10 },
   { t: 'Work 365 days', k: 'days', n: 365, hat: 11 }
 ];
@@ -78,17 +78,17 @@ var GOALS = [
 function newSave() {
   return { ver: 1, coins: 0, run: 0, total: 0, day: 1, farm: 0, open: 1, up: { crew: 0, basket: 0, speed: 0, value: 0, day: 0, reach: 0 },
     crews: FARMS.map(function () { return []; }), trial: FARMS.map(function () { return null; }), per: FARMS.map(function () { return 0; }), stat: {}, goal: 0, hats: [0], hat: 0, seeds: 0, seasons: 0,
-    seen: 0, streak: 0, gift: '', sfx: 1, music: 1, tips: {} };
+    won: FARMS.map(function () { return 0; }), bestDay: FARMS.map(function () { return 0; }), seen: 0, streak: 0, gift: '', sfx: 1, music: 1, tips: {} };
 }
 
 function Game(save, seed) {
-  this.s = save || newSave(); this.ev = []; this.rng = seed || 12345; this.boost = 0; this.load();
+  this.s = save || newSave(); this.old(); this.ev = []; this.rng = seed || 12345; this.boost = 0; this.load();
 }
 var P = Game.prototype;
 P.rand = function () { this.rng = (this.rng * 1664525 + 1013904223) >>> 0; return this.rng / 4294967296; };
 P.emit = function (e, o) { o = o || {}; o.e = e; this.ev.push(o); };
 P.dayLen = function () { return 12 + this.s.up.day; };
-P.crewCap = function () { return 2 + this.s.up.crew; };
+P.crewCap = function () { return 7 + this.s.up.crew; };
 P.cap = function () { return 4 + this.s.up.basket; };
 P.speed = function () { return 285 * (1 + 0.08 * this.s.up.speed); };
 P.reach = function () { return 36 * (1 + 0.2 * this.s.up.reach); };
@@ -101,12 +101,17 @@ P.perSec = function (all) { // what the farms you are not on earn by themselves
 };
 P.seedsNow = function () { return Math.floor(Math.pow(this.s.run / 2e7, 0.4)); };
 
+P.old = function () { // saves from before carts had to be filled: farms already passed count as won, and the redrawn first farm starts a new crew
+  var s = this.s, i; if (s.won) { if (s.v2) return; } s.won = s.won || []; s.bestDay = s.bestDay || []; for (i = 0; i < FARMS.length; i++) { s.won[i] = s.won[i] || (i < s.open - 1 ? 1 : 0); s.bestDay[i] = s.bestDay[i] || 0; }
+  if (s.day > 1) { s.crews[0] = []; s.trial[0] = null; s.per[0] = 0; } s.v2 = 1;
+};
+P.need = function () { var t = (this.s.tries || [])[this.s.farm] || 0; return Math.round(this.f.need * Math.max(0.6, 1 - 0.04 * Math.max(0, t - 9))); }; // a long try gets a little easier
 P.load = function () { // set up the current farm and start a day
   this.f = FARMS[this.s.farm]; this.startDay(true);
 };
 P.startDay = function (wait) {
   var f = this.f, i, self = this, h = f.home;
-  h = { x: h.x, y: h.y + 50 }; this.t = 0; this.n = 0; this.mode = wait ? 'wait' : 'day'; this.pts = [];
+  h = { x: h.x, y: h.y + 50 }; this.t = 0; this.n = 0; this.today = 0; this.picks = []; this.mode = wait ? 'wait' : 'day'; this.pts = [];
   this.fruit = f.fruit.map(function (q) { return { x: q.x, y: q.y, m: q.m, lamp: q.lamp, on: true, back: 0, pop: 0 }; });
   this.giants = f.giants.map(function (q) { return { x: q.x, y: q.y, n: q.n, v: q.v, on: true, hold: 0, have: 0, pop: 0 }; });
   this.bridges = (f.bridges || []).map(function (b) { return { id: b.id, r: b.r, a: 0, off: 9, by: null }; });
@@ -119,7 +124,7 @@ P.startDay = function (wait) {
   var spots = f.fruit.filter(function (q) { return q.lamp === undefined; }), g = spots[Math.floor(this.rand() * spots.length)];
   this.gold = { x: g.x + 40, y: g.y - 30, on: this.s.day > 2 };
 };
-P.body = function (rec, h) { return { rec: rec, me: !rec, x: h.x, y: h.y, px: h.x, py: h.y, vx: 0, vy: 0, stack: [], stun: 0, gone: 0, earn: 0, help: 0, face: 1, walk: 0, cheer: 0 }; };
+P.body = function (rec, h) { return { rec: rec, me: !rec, x: h.x, y: h.y, px: h.x, py: h.y, vx: 0, vy: 0, stack: [], stun: 0, gone: 0, earn: 0, help: 0, units: 0, face: 1, walk: 0, cheer: 0 }; };
 
 function inR(r, x, y, p) { p = p || 0; return x >= r[0] - p && x <= r[0] + r[2] + p && y >= r[1] - p && y <= r[1] + r[3] + p; }
 P.bridgeAt = function (x, y) {
@@ -147,8 +152,9 @@ P.step = function (inp) {
   if (this.boost > 0) this.boost -= DT;
   var side = this.perSec(false) * DT; if (side) this.gain(side);
   if (this.mode === 'wait') { if (Math.abs(inp.x) + Math.abs(inp.y) > 0.1) { this.mode = 'day'; this.emit('go'); } else return; }
+  if (this.mode === 'won') return;
   if (this.mode === 'rewind') { this.rw -= DT; if (this.rw <= 0) this.startDay(false); return; }
-  this.t += DT; this.n++;
+  var lf = this.dayLen() - this.t; this.t += DT; this.n++; if (lf <= 3.001 && Math.ceil(lf) !== Math.ceil(lf + DT) && lf > 0.5) this.emit('tick', { n: Math.ceil(lf) });
   // echoes follow their recording
   for (i = 0; i < this.bodies.length; i++) {
     b = this.bodies[i]; b.px = b.x; b.py = b.y; if (b.stun > 0) b.stun -= DT; if (b.cheer > 0) b.cheer -= DT;
@@ -170,7 +176,7 @@ P.step = function (inp) {
   for (i = 0; i < this.bodies.length; i++) this.touch(this.bodies[i]);
   for (i = 0; i < this.fruit.length; i++) { var q = this.fruit[i]; if (!q.on) { q.back -= DT; if (q.back <= 0) { q.on = true; q.pop = 0.3; } } else if (q.pop > 0) q.pop -= DT; }
   this.lift();
-  if (this.t >= this.dayLen()) this.endDay();
+  if (!this.s.won[this.s.farm] && this.today >= this.need()) this.win(); else if (this.t >= this.dayLen()) this.endDay();
 };
 P.move = function (inp) {
   var m = this.me, l = Math.hypot(inp.x, inp.y), sp = this.speed(), i;
@@ -191,11 +197,13 @@ P.touch = function (b) {
   var br = this.bridgeAt(b.x, b.y);
   if (br) { if (br.a < 0.45) { this.splash(b); return; } if (br.by && br.by !== b) b.via = br.by; b.crossed = true; }
   if (b.stun <= 0) for (i = 0; i < (this.f.geese || []).length; i++) { var g = this.goosePos(this.f.geese[i], this.t); if (Math.hypot(g.x - b.x, g.y - b.y) < 46) { b.stun = 0.8; this.emit('honk', { x: b.x, y: b.y, me: b.me, n: b.stack.length }); b.stack = []; break; } }
-  if (b.stack.length < this.cap() && b.stun <= 0) for (i = 0; i < this.fruit.length; i++) {
+  if (b.rec && b.rec.k) { // a past you takes exactly what they took that day, so every day adds to the last
+    var K = b.rec.k; b.ki = b.ki || 0; while (b.ki < K.length && K[b.ki] <= this.n) { q = this.fruit[K[b.ki + 1]]; b.ki += 2; if (!q || b.stun > 0 || (q.lamp !== undefined && this.lamps[q.lamp].a < 0.3)) continue; if (q.on && q.pop <= 0) q.pop = 0.3; var vi = q.lamp !== undefined ? this.lamps[q.lamp].by : (b.crossed ? b.via : null); b.stack.push({ m: q.m, v: v * q.m, via: vi === b ? null : vi, far: !!b.crossed }); this.emit('pick', { x: q.x, y: q.y, me: false, n: b.stack.length, b: b }); }
+  } else if (b.stack.length < this.cap() && b.stun <= 0) for (i = 0; i < this.fruit.length; i++) {
     q = this.fruit[i]; if (!q.on) continue; if (q.lamp !== undefined && this.lamps[q.lamp].a < 0.5) continue;
     var dx = q.x - b.x, dy = q.y - b.y; if (dx * dx + dy * dy < R2) {
-      q.on = false; q.back = 5; var via = q.lamp !== undefined ? this.lamps[q.lamp].by : (b.crossed ? b.via : null);
-      b.stack.push({ v: v * q.m, via: via === b ? null : via, far: !!b.crossed }); this.emit('pick', { x: q.x, y: q.y, me: b.me, n: b.stack.length }); if (b.me) this.count('pick', 1);
+      q.on = false; q.back = 2.6; if (b.me) this.picks.push(this.n, i); var via = q.lamp !== undefined ? this.lamps[q.lamp].by : (b.crossed ? b.via : null);
+      b.stack.push({ m: q.m, v: v * q.m, via: via === b ? null : via, far: !!b.crossed }); this.emit('pick', { x: q.x, y: q.y, me: b.me, n: b.stack.length, b: b }); if (b.me) { this.count('pick', 1); if (q.lamp !== undefined) this.count('lampfruit', 1); }
       if (b.stack.length >= this.cap()) { if (b.me) this.emit('full', { x: b.x, y: b.y }); break; }
     }
   }
@@ -203,8 +211,8 @@ P.touch = function (b) {
     this.gold.on = false; var gv = Math.max(v * m * 12, s.per[s.farm] * 0.25); this.gain(gv); this.count('gold', 1); this.emit('gold', { x: b.x, y: b.y, v: gv });
   }
   if (b.stack.length && Math.hypot(h.x - b.x, h.y - b.y) < 78) {
-    var sum = 0, n = b.stack.length, far = 0; for (i = 0; i < n; i++) { q = b.stack[i]; sum += q.v * m; if (q.via) q.via.help += q.v * m; if (q.far) far++; }
-    b.stack = []; b.crossed = false; b.earn += sum; b.cheer = 0.35; this.gain(sum); this.emit('sell', { x: h.x, y: h.y, v: sum, n: n, me: b.me }); if (b.me) { this.count('deliver', n); if (far) this.count('bridge', far); }
+    var sum = 0, n = b.stack.length, far = 0, un = 0; for (i = 0; i < n; i++) { q = b.stack[i]; un += q.m; sum += q.v * m; if (q.via) q.via.help += q.v * m; if (q.far) far++; }
+    b.stack = []; b.crossed = false; b.units += un; this.today += un; b.earn += sum; b.cheer = 0.35; this.gain(sum); this.emit('sell', { x: h.x, y: h.y, v: sum, un: un, n: n, me: b.me, b: b }); if (b.me) { this.count('deliver', n); if (far) this.count('bridge', far); }
   }
 };
 P.splash = function (b) { b.stack = []; b.gone = b.me ? 1.1 : 99; this.emit('splash', { x: b.x, y: b.y, me: b.me }); if (b.me) { b.vx = b.vy = 0; } };
@@ -213,9 +221,9 @@ P.lift = function () {
     var g = this.giants[i]; if (!g.on) { if (g.pop > 0) g.pop -= DT; continue; }
     var who = this.bodies.filter(function (b) { return !b.gone && b.stun <= 0 && Math.hypot(b.x - g.x, b.y - g.y) < 104; }); g.have = who.length;
     if (who.length >= g.n) { g.hold += DT; if (g.hold > 0.35) {
-      g.on = false; g.pop = 0.5; var v = g.v * this.f.v * this.mult(), self = this; this.gain(v); who.forEach(function (b) { b.earn += v / who.length; b.help += v * (g.n - 1) / g.n; b.cheer = 0.9; });
+      g.on = false; g.pop = 0.5; var v = g.v * this.f.v * this.mult(), self = this; this.gain(v); this.today += g.v; who.forEach(function (b) { b.units += g.v / who.length; b.earn += v / who.length; b.help += v * (g.n - 1) / g.n; b.cheer = 0.9; });
       this.count('giant', 1); if (g.n >= 4) this.count('g4', 1); if (g.n >= 5) this.count('g5', 1); if (g.n >= 8) this.count('g8', 1);
-      this.emit('giant', { x: g.x, y: g.y, v: v, n: g.n });
+      this.emit('giant', { x: g.x, y: g.y, v: v, un: g.v, n: g.n });
     } } else g.hold = Math.max(0, g.hold - DT);
   }
 };
@@ -230,13 +238,19 @@ P.checkGoal = function () {
   var r = Math.max(5 * (s.goal + 1), this.s.per[s.farm] * 2); this.gain(r); s.goal++; if (g.hat && s.hats.indexOf(g.hat) < 0) s.hats.push(g.hat);
   this.emit('goal', { t: g.t, v: r, hat: g.hat }); return g;
 };
+P.win = function () { // the cart is full before sunset
+  var s = this.s, i = s.farm, who = this.bodies.map(function (b) { return { d: b.me ? s.day : b.rec.d, hat: b.me ? s.hat : b.rec.hat, me: b.me, u: b.units }; }), left = this.dayLen() - this.t, day = s.day;
+  s.won[i] = 1; s.open = Math.max(s.open, Math.min(FARMS.length, i + 2)); this.count('wins', 1); this.endDay(); this.mode = 'won'; this.bodies.forEach(function (b) { b.cheer = 9; b.stun = 0; b.mv = 0; b.stack = []; });
+  var v = Math.max(40, s.per[i] * 6); this.gain(v); this.emit('win', { f: i, v: v, who: who, left: left, day: day, today: this.today });
+};
+P.next = function (stay) { if (this.mode !== 'won') return; if (stay || this.s.farm + 1 >= FARMS.length) this.startDay(true); else { this.go(this.s.farm + 1); this.emit('open', { f: this.s.farm }); } };
 P.endDay = function () {
   /* Every yesterday joins while there is room. After that yesterday-you gets one trial day,
      and is kept only if they did more good than the weakest of the crew. */
   var s = this.s, fi = s.farm, c = s.crews[fi], me = this.me, i, tot = 0, per = 0, self = this, res = 'idle', out = null, hired = null;
   this.giants.forEach(function (g) { if (g.on) self.bodies.forEach(function (b) { if (!b.gone && Math.hypot(b.x - g.x, b.y - g.y) < 104) b.help += g.v * self.f.v * self.mult() / g.n * 0.6; }); });
   for (i = 0; i < this.bodies.length; i++) { var b = this.bodies[i]; tot += b.earn; if (!b.me) { b.rec.e = b.earn; b.rec.h = b.help; } }
-  s.stat.best = Math.max(s.stat.best || 0, tot); this.count('days', 1);
+  s.bestDay[fi] = Math.max(s.bestDay[fi] || 0, Math.floor(this.today)); var top = s.stat.best || 0; s.stat.best = Math.max(top, tot); this.count('days', 1);
   var tr = s.trial[fi]; s.trial[fi] = null;
   if (tr) {
     if (c.length < this.crewCap()) { c.push(tr); hired = tr.d; }
@@ -244,17 +258,16 @@ P.endDay = function () {
   }
   for (i = 0; i < c.length; i++) per += c[i].e;
   if (me.walk > 200) {
-    var rec = { d: s.day, p: this.pts.concat([Math.round(me.x), Math.round(me.y)]), e: me.earn, h: me.help, hat: s.hat };
+    var rec = { d: s.day, p: this.pts.concat([Math.round(me.x), Math.round(me.y)]), e: me.earn, h: me.help, hat: s.hat, k: this.picks };
     if (c.length < this.crewCap()) { c.push(rec); res = 'join'; per += me.earn; } else { s.trial[fi] = rec; res = 'trial'; }
   }
-  s.per[fi] = per; this.last = { res: res, hired: hired, out: out, trial: tr && !hired ? tr.d : null, day: s.day, tot: tot, mine: me.earn };
-  s.day++; this.mode = 'rewind'; this.rw = this.rwT = 1.0; this.emit('rewind', this.last);
+  s.per[fi] = per; this.last = { res: res, hired: hired, out: out, trial: tr && !hired ? tr.d : null, day: s.day, tot: tot, mine: me.earn, best: s.day > 3 && tot > top * 1.1, today: this.today, need: this.need(), won: s.won[fi] }; s.tries = s.tries || []; if (!s.won[fi]) s.tries[fi] = (s.tries[fi] || 0) + 1;
+  s.day++; this.mode = 'rewind'; this.rw = this.rwT = s.day === 2 ? 2 : 1; this.emit('rewind', this.last);
 };
 P.buy = function (i) { var c = this.cost(i), s = this.s; if (s.coins < c) return false; s.coins -= c; s.up[UPS[i].id]++; this.count('buy', 1); this.emit('buy', { i: i }); return true; };
-P.openFarm = function () { var s = this.s, f = FARMS[s.open]; if (!f || s.coins < f.cost) return false; s.coins -= f.cost; s.open++; this.go(s.open - 1); this.emit('open', { f: s.farm }); return true; };
 P.go = function (i) { if (i >= this.s.open) return; this.s.farm = i; this.load(); };
 P.season = function () {
-  var g = this.seedsNow(), s = this.s; if (g < 1) return false; s.seeds += g; s.seasons++; s.coins = 0; s.run = 0; s.open = 1; s.farm = 0;
+  var g = this.seedsNow(), s = this.s; if (g < 1) return false; s.seeds += g; s.seasons++; s.coins = 0; s.run = 0; s.open = 1; s.farm = 0; s.won = FARMS.map(function () { return 0; });
   for (var k in s.up) s.up[k] = 0; s.crews = FARMS.map(function () { return []; }); s.trial = FARMS.map(function () { return null; }); s.per = FARMS.map(function () { return 0; }); this.load(); this.emit('season', { n: g }); return true;
 };
 P.away = function (sec) { return this.perSec(true) * Math.min(sec, 8 * 3600) * 0.5; };
