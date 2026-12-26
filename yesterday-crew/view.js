@@ -8,7 +8,7 @@ function F(c, px, col, al, w) { c.font = (w || 600) + ' ' + px + 'px Fredoka, "T
 function otext(c, s, x, y, px, col, al, lw) { F(c, px, col, al); c.lineJoin = 'round'; c.lineWidth = lw || Math.max(3, px * 0.22); c.strokeStyle = INK; c.strokeText(s, x, y); c.fillText(s, x, y); }
 
 function View(g, mk) { // mk(w,h) makes an off-screen picture
-  this.g = g; this.mk = mk; this.t = 0; this.parts = []; this.pops = []; this.ground = {}; this.cam = null; this.hits = []; this.panel = null; this.shake = 0; this.toasts = []; this.big = null; this.pulse = 0; this.disp = 0; this.ads = false; this.touch = false; this.flash = {}; this.joy = null;
+  this.g = g; this.mk = mk; this.t = 0; this.parts = []; this.pops = []; this.ground = {}; this.cam = null; this.hits = []; this.panel = null; this.shake = 0; this.toasts = []; this.big = null; this.pulse = 0; this.disp = 0; this.ads = false; this.touch = typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(pointer: coarse)').matches; this.flash = {}; this.joy = null;
 }
 var V = View.prototype;
 V.toast = function (s, col) { this.toasts = this.toasts.slice(-1); this.toasts.push({ s: s, t: 3.2, col: col }); };
