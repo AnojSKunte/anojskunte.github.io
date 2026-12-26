@@ -50,12 +50,12 @@ function lit(id) { return function (f) { f.lamp = id; return f; }; }
 
 /* ---------- upgrades ---------- */
 var UPS = [
-  { id: 'crew', name: 'Crew', max: 10, base: 15, g: 3.3, desc: function (l) { return (7 + l) + ' past yous'; } },
-  { id: 'basket', name: 'Basket', max: 16, base: 10, g: 2.5, desc: function (l) { return 'carry ' + (4 + l); } },
-  { id: 'speed', name: 'Boots', max: 12, base: 14, g: 2.9, desc: function (l) { return '+' + l * 8 + '% speed'; } },
-  { id: 'value', name: 'Recipe', max: 999, base: 25, g: 2.05, desc: function (l) { return 'x' + (1 + l * 0.3).toFixed(1) + ' price'; } },
-  { id: 'day', name: 'Clock', max: 8, base: 80, g: 5, desc: function (l) { return (12 + l) + 's day'; } },
-  { id: 'reach', name: 'Arms', max: 6, base: 40, g: 5, desc: function (l) { return '+' + l * 20 + '% reach'; } }
+  { id: 'crew', name: 'Crew', max: 10, base: 15, g: 3.3, k: 1.22, desc: function (l) { return (7 + l) + ' past yous'; } },
+  { id: 'basket', name: 'Basket', max: 16, base: 10, g: 2.5, k: 1.05, desc: function (l) { return 'carry ' + (4 + l); } },
+  { id: 'speed', name: 'Boots', max: 12, base: 14, g: 2.9, k: 1.12, desc: function (l) { return '+' + l * 8 + '% speed'; } },
+  { id: 'value', name: 'Recipe', max: 999, base: 25, g: 2.05, k: 1, desc: function (l) { return 'x' + (1 + l * 0.3).toFixed(1) + ' price'; } },
+  { id: 'day', name: 'Clock', max: 8, base: 80, g: 5, k: 1.25, desc: function (l) { return (12 + l) + 's day'; } },
+  { id: 'reach', name: 'Arms', max: 6, base: 40, g: 5, k: 1.9, desc: function (l) { return '+' + l * 20 + '% reach'; } }
 ];
 
 /* ---------- goals: the tutorial, then things to aim at ---------- */
@@ -93,7 +93,7 @@ P.cap = function () { return 4 + this.s.up.basket; };
 P.speed = function () { return 285 * (1 + 0.08 * this.s.up.speed); };
 P.reach = function () { return 36 * (1 + 0.2 * this.s.up.reach); };
 P.mult = function () { return (1 + 0.3 * this.s.up.value) * (1 + 0.25 * this.s.seeds) * (this.boost > 0 ? 2 : 1); };
-P.cost = function (i) { var u = UPS[i], l = this.s.up[u.id]; return l >= u.max ? Infinity : Math.ceil(u.base * Math.pow(u.g, l)); };
+P.cost = function (i) { var u = UPS[i], l = this.s.up[u.id]; return l >= u.max ? Infinity : Math.ceil(u.base * Math.pow(u.g, l) * Math.pow(u.k, l * (l - 1) / 2)); };
 P.perSec = function (all) { // what the farms you are not on earn by themselves
   var t = 0, d = this.dayLen() + 1;
   for (var i = 0; i < this.s.open; i++) if (all || i !== this.s.farm) t += this.s.per[i] / d;
@@ -257,7 +257,7 @@ P.endDay = function () {
     else { var w = 0; for (i = 1; i < c.length; i++) if (c[i].e + c[i].h < c[w].e + c[w].h) w = i; if (tr.e + tr.h > (c[w].e + c[w].h) * 1.02) { out = c[w].d; c.splice(w, 1); c.push(tr); hired = tr.d; } }
   }
   for (i = 0; i < c.length; i++) per += c[i].e;
-  if (me.walk > 200) {
+  if (me.walk > 60) {
     var rec = { d: s.day, p: this.pts.concat([Math.round(me.x), Math.round(me.y)]), e: me.earn, h: me.help, hat: s.hat, k: this.picks };
     if (c.length < this.crewCap()) { c.push(rec); res = 'join'; per += me.earn; } else { s.trial[fi] = rec; res = 'trial'; }
   }
