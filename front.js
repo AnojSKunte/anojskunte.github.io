@@ -1,7 +1,15 @@
 (()=>{const root=document.documentElement,live=root.classList.contains('js')&&window.gsap&&window.ScrollTrigger&&window.SplitText;if(!live)root.classList.remove('js');const $=s=>document.querySelector(s),ask=$('.ask'),pin=$('.ask-pin'),li=[...document.querySelectorAll('.qs li')],now=$('[data-now]');
-const tick=()=>{const r=ask.getBoundingClientRect(),h=innerHeight,k=(h*.55-r.top)/(r.height-h*.45);li.forEach((e,i)=>e.classList.toggle('in',k>.04+i*.075));const on=k>.6;if(on!==pin.classList.contains('on')){pin.classList.toggle('on',on);now.textContent=on?'With the answers on your site':'Today';
+// the inbox fills up by itself, then turns into one complete enquiry. It runs while it is on screen
+const at=[.4,1.2,2,2.9,4],SW=6.6,pp=ask.querySelector('.pp'),still=root.classList.contains('calm');let clk=still?5:0,seen=false,held=still,was0=0;
+const say=k=>{ask.dataset.film=k;pp.setAttribute('aria-label',{play:'Pause',stop:'Play',end:'Play it again'}[k])};
+const put=()=>{li.forEach((e,i)=>e.classList.toggle('in',clk>=at[i]));const on=clk>=SW;if(on!==pin.classList.contains('on')){pin.classList.toggle('on',on);now.textContent=on?'With the answers on your site':'Today';
  document.querySelectorAll('.ask-t .a').forEach(e=>e.setAttribute('aria-hidden',on));document.querySelectorAll('.ask-t .b').forEach(e=>e.setAttribute('aria-hidden',!on))}};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+const step=t=>{if(!seen)return;requestAnimationFrame(step);const d=Math.min(.1,(t-was0)/1000);was0=t;if(!held&&clk<SW+.6){clk+=d;put();if(clk>=SW+.6)say('end')}};
+pp.onclick=()=>{if(still){clk=clk>=SW?5:SW;put();return}if(clk>=SW+.6){clk=0;held=false}else held=!held;put();say(held?'stop':'play')};say(still?'stop':'play');put();
+new IntersectionObserver(e=>{const v=e[e.length-1].intersectionRatio>.55;if(v&&!seen){seen=true;was0=performance.now();requestAnimationFrame(step)}else if(!v)seen=false},{threshold:[0,.54,.56,1]}).observe(pin);
+// stop scrolling with the inbox almost in place, and it eases the last bit into view
+if(!still){let id,down=false,was=scrollY,dir=1;const rest=()=>{clearTimeout(id);id=setTimeout(()=>{const t=ask.getBoundingClientRect().top;if(!down&&dir>0&&t>2&&t<innerHeight*.42){const l=window.__lenis;l?l.scrollTo(ask,{duration:1.2}):scrollTo({top:t+scrollY,behavior:'smooth'})}},190)};
+ addEventListener('scroll',()=>{if(scrollY!=was)dir=scrollY-was;was=scrollY;rest()},{passive:true});addEventListener('touchstart',()=>{down=true},{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{down=false;rest()},{passive:true})}
 if(live){gsap.registerPlugin(ScrollTrigger,SplitText);
  if(window.Lenis&&matchMedia('(hover:hover) and (pointer:fine)').matches){const l=window.__lenis=new Lenis({lerp:.115,anchors:true});l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000))}else root.style.scrollBehavior='smooth';gsap.ticker.lagSmoothing(0);
  document.fonts.ready.then(()=>document.querySelectorAll('h2[data-l]').forEach(h=>{SplitText.create(h,{type:'lines',mask:'lines',linesClass:'sl',autoSplit:true,onSplit:s=>gsap.from(s.lines,{yPercent:112,duration:1.1,stagger:.08,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%',once:true}})});h.classList.add('ok')}))}

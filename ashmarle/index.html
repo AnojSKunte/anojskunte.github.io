@@ -31,9 +31,10 @@ header .w{position:relative;height:72px;display:flex;justify-content:space-betwe
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 2.1em;border-radius:99px;background:var(--r);color:#26120c;font-weight:560;text-decoration:none;transition:transform .25s var(--e),background-color .25s var(--e)}@media(hover:hover){.btn:hover{background:#f6bfac;transform:translateY(-2px)}}.btn:active{transform:scale(.98)}
 @keyframes show{to{visibility:visible}}.js h1{visibility:hidden;animation:show 0s 1.8s forwards}.js h1.ok{visibility:visible;animation:none}
 /* the walk */
-.walk{position:relative;height:100svh;min-height:600px}.js .walk{height:calc(100svh + 300vh)}
+.walk{position:relative;height:100svh;min-height:600px}.js .walk{height:calc(100svh + 35vh)}
 .pin{position:relative;height:100%;overflow:hidden;background:#767a96}.js .pin{position:sticky;top:0;height:100svh;min-height:600px}
-.pin canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.js .pin canvas{display:block;opacity:0}
+.pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}.js .pin video{display:block}
+.pp{position:absolute;z-index:4;width:48px;height:48px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,transform .25s var(--e),opacity .4s}.pp:active{transform:scale(.94)}.pp svg{width:22px;height:22px;fill:currentColor}.pp path{display:none}[data-film=play] .i-pause,[data-film=stop] .i-play,[data-film=end] .i-again{display:block}html:not(.js) .pp{display:none}.pp{right:var(--x);top:92px;background:#0f1a15b3;color:var(--p)}.pp:hover{background:#0f1a15}[data-film=end] .pp{opacity:0;visibility:hidden}
 .set{position:absolute;inset:0}.js .set{opacity:0;visibility:hidden}.set img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s cubic-bezier(.33,0,.2,1)}.set img.on{opacity:1}.set img.old{opacity:1;transition:none}
 .sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b121c66,#0000 26%,#0000 60%,#0a110dcc)}
 .open{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(80px,11.5vh,120px) var(--x) calc(clamp(24px,4.6vh,48px) + 32px);pointer-events:none}.open a{pointer-events:auto}
@@ -41,7 +42,7 @@ h1{font-size:clamp(4rem,12.2vw,14.5rem);line-height:.84;letter-spacing:-.055em;t
 .foot{display:flex;justify-content:space-between;align-items:end;gap:2rem}.foot p{font-size:clamp(1.0625rem,1.3vw,1.4rem);line-height:1.42;max-width:27ch}
 .say{position:absolute;z-index:2;left:0;right:0;bottom:clamp(40px,9vh,96px);text-align:center;display:none;pointer-events:none}.js .say{display:block}.say p{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(92vw,19ch);max-width:none;font-size:clamp(2.1rem,4.5vw,5rem);line-height:1.04;visibility:hidden}.say .ln{display:block;overflow:hidden;padding:.04em .1em .16em;margin:-.04em -.1em -.16em}.say .ln>span{display:block}
 .room{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(88px,13vh,130px) var(--x) clamp(24px,4.6vh,48px)}.js .room{visibility:hidden}
-html:not(.js) .walk,html:not(.js) .pin{height:auto}html:not(.js) .open{position:relative;height:calc(100svh - 24px);min-height:600px;background:linear-gradient(#0b121c66,#0000 26%,#0000 60%,#0a110dcc),url(img/wd/008.webp) center/cover}html:not(.js) .room{position:relative;height:100svh;min-height:600px}html:not(.js) .set,html:not(.js) .sh{top:auto;height:100svh;min-height:600px}
+html:not(.js) .walk,html:not(.js) .pin{height:auto}html:not(.js) .open{position:relative;height:calc(100svh - 24px);min-height:600px;background:linear-gradient(#0b121c66,#0000 26%,#0000 60%,#0a110dcc),url(img/walk-8.webp) center/cover}html:not(.js) .room{position:relative;height:100svh;min-height:600px}html:not(.js) .set,html:not(.js) .sh{top:auto;height:100svh;min-height:600px}
 .room::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#0b121cb3,#0b121c59 22%,#0000 40%)}
 .room .a{display:flex;justify-content:space-between;gap:1.5rem;align-items:start;flex-wrap:wrap}.room h2{text-shadow:0 0 40px #0a120e66}
 .tog{display:flex;gap:4px;padding:4px;background:#0f1a15cc;border-radius:99px}.tog button{min-height:42px;padding:0 1.25rem;border-radius:99px;transition:background-color .3s var(--e),color .3s var(--e)}.tog button[aria-pressed=true]{background:var(--p);color:var(--pi)}
@@ -73,7 +74,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 .card{background:var(--p);color:var(--pi);border-radius:4px;padding:clamp(22px,3vw,44px);margin-top:2rem}.card dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.6rem;margin-top:1.1rem}.card dt{color:var(--pd)}.card dd{margin:0;font-weight:520;overflow-wrap:anywhere}.card .ser{font-size:2.2rem;margin-top:.3rem}
 .done:focus{outline:none}.done>.ser{font-size:clamp(2.2rem,4.2vw,4.4rem);line-height:1.02}.vg .done>p.sm{margin-top:1.2rem;color:var(--dim)}.vg .done>p.ser{margin:0;color:var(--p)}
 footer{border-top:1px solid var(--line);padding-block:26px 44px;color:var(--dim);display:flex;justify-content:space-between;gap:.6rem 2rem;flex-wrap:wrap}
-@media(max-width:820px){nav{display:none}h1{font-size:21.5vw;white-space:normal;line-height:.82}.foot{flex-direction:column;align-items:stretch;gap:1.3rem}.foot p{max-width:32ch}.js .walk{height:calc(100svh + 250vh)}
+@media(max-width:820px){nav{display:none}h1{font-size:21.5vw;white-space:normal;line-height:.82}.foot{flex-direction:column;align-items:stretch;gap:1.3rem}.foot p{max-width:32ch}
 .room h2{font-size:3rem;max-width:7ch}.gs{grid-template-columns:1fr;gap:1.4rem}.num{font-size:8.4rem}.gs p{min-height:3.2em;margin:0}.tog button{padding:0 1rem}
 .yh,.pg,.vg{grid-template-columns:minmax(0,1fr)}.yh p{min-height:0}.yv{height:118vw}.mo{grid-template-columns:repeat(6,1fr)}.mo i{width:calc(100%/6);transform:translate(calc(var(--mc,2)*100%),calc(var(--mr,1)*84px))}.mo button{height:84px;padding:1rem 0}.fl{grid-template-columns:1fr;gap:18px}.vs{gap:6px}.vs span{padding:.8rem .7rem}.say p{width:88vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -84,7 +85,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;color:var(--dim)
 <div class="demo">Demo website. Ashmarle is an invented venue. Designed and built by Anoj S K.</div>
 <header id="hd"><div class="w"><a class="mark ser" href="#top">Ashmarle</a><nav><a class="u" href="#room">The glasshouse</a><a class="u" href="#year">The seasons</a><a class="u" href="#price">Dates and prices</a><a class="u" href="#visit">Visit</a></nav></div></header>
 <main id="top">
-<section class="walk" id="walk" data-h="film" aria-label="The glasshouse"><div class="pin"><canvas id="film" role="img" aria-label="Walking up a lantern-lit path at dusk and into a white glasshouse, where two long tables are laid for dinner under strings of lights"></canvas>
+<section class="walk" id="walk" data-h="film" aria-label="The glasshouse"><div class="pin"><video id="film" muted playsinline preload="auto" poster="img/walk-0.webp" disablepictureinpicture tabindex="-1" role="img" aria-label="Walking up a lantern-lit path at dusk and into a white glasshouse, where two long tables are laid for dinner under strings of lights"></video><button type="button" class="pp" id="pp" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.200v13.600L19 12z"/><path class="i-pause" d="M7 5.500h3.600v13H7zM13.400 5.500H17v13h-3.600z"/><path class="i-again" d="M12 5V1.800L7 6.200l5 4.400V7.400a4.800 4.800 0 1 1-4.700 5.800H4.900A7.200 7.200 0 1 0 12 5z"/></svg></button>
 <div class="set" id="set"><img class="on" data-s="dinner-080" src="img/s/dinner-080.webp" alt="The glasshouse laid for dinner with 80 places"></div><div class="sh"></div>
 <div class="open"><h1>Marry <em>under</em> glass</h1><div class="foot"><p>One glasshouse, one wedding a day, up to 120 guests. Every date and every price is on this page.</p><a class="btn" href="#price">Find your date</a></div></div>
 <div class="say" aria-hidden="true"><p class="ser"><span class="ln"><span>You get the keys at</span></span><span class="ln"><span>nine in the morning</span></span></p><p class="ser"><span class="ln"><span>and nobody wants them</span></span><span class="ln"><span>back until midnight.</span></span></p></div>
@@ -151,18 +152,25 @@ $('#vr').innerHTML=`<div class="done" tabindex="-1"><p class="ser">${esc(n)}, ${
 const hd=$('#hd'),secs=$$('[data-h]');function heads(){let k=scrollY<80?'film':'';for(const x of secs){const r=x.getBoundingClientRect();if(r.top<=40&&r.bottom>40)k=x.dataset.h}const v=k=='film'?['var(--g)','',$('#walk').getBoundingClientRect().bottom<innerHeight-24?1:0]:k=='paper'?['var(--p)','var(--pi)',1]:['var(--g)','',1];hd.style.setProperty('--hb',v[0]);hd.style.setProperty('--hf',v[1]||'var(--p)');hd.style.setProperty('--ho',v[2])}
 addEventListener('scroll',heads,{passive:true});addEventListener('resize',heads);heads();
 /* the walk */
-if(live){const tall=innerWidth/innerHeight<.8,NF=80,st=thin?2:1,last=st>1?78:79,cv=$('#film');cv.width=tall?720:1600;cv.height=tall?1280:900;
-const urls=run(0,79,1).map(i=>`img/${tall?'wm':'wd'}/${pad(i)}.webp`),F=Film(cv,urls,{whole:2/st,first:()=>gsap.to(cv,{opacity:1,duration:.6,ease:'power2.out'})});F.st=st;F.hi=last;gsap.ticker.add(F.tick);
-const f={i:0,s:0},IN=7,END=.8,upd=()=>{F.x=f.i+(last-f.i)*Math.min(1,f.s/END);stage(f.s<.02?0:f.s<.3?1:f.s<.36?-1:f.s<.64?2:f.s<.775?-1:3)};
-(async()=>{await F.get(0);await Promise.race([F.load(run(0,IN+3*st,st)),new Promise(r=>setTimeout(r,3500))]);if(scrollY>200){f.i=IN;upd()}else gsap.to(f,{i:IN,duration:3.2,ease:'power2.out',onUpdate:upd});for(const s of[8,4,2,1].map(x=>x*st))await F.load(run(0,last,s));F.get(last)})();
+if(live){
+/* a film that plays itself: starts when it fills the screen, waits when you leave, and never holds the page */
+function Play(sec,v,b,src,o={}){let held=false,inn=false;const S={end:false},say=k=>{sec.dataset.film=k;b.setAttribute('aria-label',{play:'Pause the film',stop:'Play the film',end:'Play the film again'}[k])};
+const go=S.go=()=>{const p=v.play();p&&p.catch(()=>{if(v.paused&&inn)say('stop')})};
+v.addEventListener('playing',()=>{S.end=false;say('play')});v.addEventListener('pause',()=>{if(!v.ended&&!S.end)say('stop')});v.addEventListener('ended',()=>{S.end=true;say('end');o.done&&o.done()});
+b.onclick=()=>{if(S.end||v.ended){v.currentTime=0;held=false;go()}else if(v.paused){held=false;go()}else{held=true;v.pause()}};
+S.last=()=>{const f=()=>{held=S.end=true;v.pause();v.currentTime=v.duration-.04;say('end')};v.duration?f():v.addEventListener('loadedmetadata',f,{once:true})};
+v.src=src;v.load();say('stop');
+new IntersectionObserver(e=>{const r=e[e.length-1].intersectionRatio;inn=r>.35;if(r>.5&&!held&&!S.end&&v.paused)go();if(!inn&&!v.paused)v.pause()},{threshold:[0,.34,.36,.51,.93,1]}).observe(v.parentNode);return S}
+const tall=innerWidth/innerHeight<.8,film=$('#film'),W=$('#walk');film.poster=tall?'img/walk-0m.webp':'img/walk-0.webp';
+const upd=()=>{const t=film.currentTime;stage(t<4?0:t<7.3?1:t<7.700?-1:t<11?2:t<11.700?-1:3)};
 const h1=$('h1'),foot=$$('.foot>*'),say=$$('.say p'),rm=$('#rm'),set=$('#set'),bits=[...rm.querySelectorAll('.a>*,.gs>*')];let cur=0,left=-9,spl;
 const out=p=>gsap.to(p.querySelectorAll('.ln>span'),{yPercent:-116,duration:.5,ease:'power3.in',stagger:.04,overwrite:true,onComplete:()=>gsap.set(p,{visibility:'hidden'})}),inn=(p,d)=>{gsap.set(p,{visibility:'visible'});gsap.fromTo(p.querySelectorAll('.ln>span'),{yPercent:116},{yPercent:0,duration:1.1,ease:'expo.out',stagger:.08,delay:d,overwrite:true})};
 function stage(n){if(n==cur)return;const o=cur;cur=n;
 if(o==0||n==0){const go=n!=0;gsap.to(spl?spl.lines:h1,{yPercent:go?-165:0,autoAlpha:go?0:1,duration:go?.7:1.1,ease:go?'power3.inOut':'expo.out',stagger:.05,overwrite:true});gsap.to(foot,{autoAlpha:go?0:1,y:go?-14:0,duration:.4,ease:'power3.out',overwrite:true})}
 if(o==1||o==2){out(say[o-1]);left=gsap.globalTimeline.time()}if(n==1||n==2)inn(say[n-1],o==0?.2:Math.max(0,.46-(gsap.globalTimeline.time()-left)));
 if(n==3){gsap.set(rm,{visibility:'visible'});gsap.fromTo(bits,{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.9,ease:'expo.out',stagger:.06,overwrite:true});gsap.to(set,{autoAlpha:1,duration:.6,delay:.25,ease:'power2.inOut',overwrite:true})}else if(o==3){gsap.to(bits,{autoAlpha:0,y:12,duration:.3,ease:'power2.in',overwrite:true,onComplete:()=>gsap.set(rm,{visibility:'hidden'})});gsap.to(set,{autoAlpha:0,duration:.35,ease:'power2.inOut',overwrite:true})}}
-gsap.to(f,{s:1,ease:'none',onUpdate:upd,scrollTrigger:{trigger:'#walk',start:'top top',end:'bottom bottom',scrub:.35}});
+const pl=Play(W,film,$('#pp'),tall?'vid/walk-m.mp4':'vid/walk.mp4');gsap.ticker.add(upd);
 document.fonts.ready.then(()=>{h1.classList.add('ok');spl=SplitText.create(h1,{type:'lines',mask:'lines',linesClass:'sl',autoSplit:true,onSplit:s=>cur!=0?gsap.set(s.lines,{yPercent:-165,autoAlpha:0}):gsap.from(s.lines,{yPercent:130,duration:1.4,stagger:.1,ease:'expo.out'})});if(cur==0&&scrollY<60)gsap.from(foot,{y:18,opacity:0,duration:1,stagger:.1,delay:.35,ease:'power3.out',clearProps:'transform,opacity'});$$('[data-l]').forEach(h=>lines(h,{st:{trigger:h,start:'top 88%',once:true}}));ScrollTrigger.refresh()});
-$$('a[href="#room"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go($('#walk').offsetTop+$('#walk').offsetHeight-innerHeight,2.6)},true))}
+$$('a[href="#room"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();pl.last();go(W.offsetTop,1.6)},true))}
 </script>
 </body></html>
