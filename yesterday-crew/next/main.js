@@ -1,7 +1,7 @@
 /* Page glue: size, input, saving, the clock. */
 (function () {
 'use strict';
-var cv = document.getElementById('c'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, keys = {}, g, v, au = new YS.Audio(), acc = 0, last = 0, hidden = false, hold = false, live = false, ptr = null, saveT = 0, finT = 0;
+var cv = document.getElementById('c'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, keys = {}, g, v, au = new YS.Audio(), acc = 0, last = 0, hidden = false, hold = false, live = false, ptr = null, saveT = 0;
 function mk(w, h) { var x = document.createElement('canvas'); x.width = w; x.height = h; return x; }
 function size() { W = Math.max(280, window.innerWidth || 800); H = Math.max(200, window.innerHeight || 450); D = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D); if (v) v.dpr = D; }
 function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -26,22 +26,23 @@ function dir() {
 function frame(now) {
   requestAnimationFrame(frame); var dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (hidden) return;
   if (!v.panel && !hold) { acc += dt; while (acc >= YC.DT) { acc -= YC.DT; g.step(dir()); if (g.mode !== 'rewind' && g.n % 15 === 0) g.checkGoal(); } events(); }
-  if (finT > 0 && !v.panel && (finT -= dt) <= 0) { v.panel = { kind: 'fin' }; YP.happy(); au.play({ e: 'season' }); save(); }
   if ((saveT += dt) > 10) { saveT = 0; save(); }
   state(); au.farm = g.s.farm; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
 }
 function events() {
-  var q = g.ev; g.ev = []; for (var i = 0; i < q.length; i++) { var e = q[i]; v.on(e); au.play(e); if (e.e === 'rewind') { save(); if (g.s.day > 8) rest(); } else if (e.e === 'open' || e.e === 'season') { YP.happy(); save(); } else if (e.e === 'goal' && e.hat) v.newHat = true; else if (e.e === 'giant' && e.n >= 8 && !g.s.fin) { g.s.fin = 1; finT = 2.2; } }
+  var q = g.ev; g.ev = []; for (var i = 0; i < q.length; i++) { var e = q[i]; v.on(e); au.play(e); if (e.e === 'rewind') { save(); if (g.s.won[0]) rest(); } else if (e.e === 'open' || e.e === 'season') { YP.happy(); save(); } else if (e.e === 'goal' && e.hat) v.newHat = true; else if (e.e === 'win') { YP.happy(); save(); } }
 }
+function leave(stay) { v.panel = null; v.win = null; g.next(stay); if (stay) v.enter(); save(); }
 function rest() { YP.ad('midgame', pause, resume); } // only ever while the day is rewinding
 function pause() { hold = true; sound(); } function resume() { hold = false; sound(); }
 function press(x, y) {
   var h = v.find(x, y); if (!h) return false; var s = g.s, id = h.id;
   if (id === 'buy') { if (!g.buy(h.arg)) au.play({ e: 'no' }); }
-  else if (id === 'farm') { if (h.arg !== s.farm) { g.go(h.arg); v.enter(); au.play({ e: 'whoosh' }); } }
-  else if (id === 'open') { if (!g.openFarm()) { au.play({ e: 'no' }); v.toast(YC.FARMS[h.arg].name + ' opens at ' + YV.fmt(YC.FARMS[h.arg].cost)); } }
+  else if (id === 'farm') { if (h.arg !== s.farm && g.mode !== 'won') { g.go(h.arg); v.enter(); au.play({ e: 'whoosh' }); } }
+  else if (id === 'open') { au.play({ e: 'no' }); v.toast('Fill the cart at ' + YC.FARMS[g.s.open - 1].name + ' first'); }
+  else if (id === 'next' || id === 'stay') leave(id === 'stay');
   else if (id === 'sound') { s.sfx = s.sfx ? 0 : 1; if (!v.panel) s.music = s.sfx; sound(); save(); } else if (id === 'music') { s.music = s.music ? 0 : 1; sound(); save(); }
-  else if (id === 'menu') { v.panel = { kind: 'menu' }; v.newHat = false; } else if (id === 'close') v.panel = null; else if (id === 'hat') { s.hat = h.arg; save(); }
+  else if (id === 'menu') { v.panel = { kind: 'menu' }; v.newHat = false; } else if (id === 'close') { v.panel = null; if (g.mode === 'won') leave(true); } else if (id === 'hat') { s.hat = h.arg; save(); }
   else if (id === 'askseason') v.panel = { kind: 'season' }; else if (id === 'season') { v.panel = null; g.season(); }
   else if (id === 'boost') YP.ad('rewarded', pause, function (ok) { resume(); if (ok) g.boost = 180; else v.toast('No video right now. Try again soon.'); });
   else if (id === 'collect') { var val = v.panel.v, take = function (k) { g.gain(val * k); v.panel = null; au.play({ e: 'gold' }); save(); }; if (h.arg === 2) YP.ad('rewarded', pause, function (ok) { resume(); take(ok ? 2 : 1); }); else take(1); }
@@ -50,7 +51,7 @@ function press(x, y) {
 cv.addEventListener('pointerdown', function (e) { if (!g) return; e.preventDefault(); au.wake(); var t = e.pointerType === 'touch'; if (t) v.touch = true; if (press(e.clientX, e.clientY) || ptr) return; ptr = { id: e.pointerId, touch: t, x: e.clientX, y: e.clientY, move: !v.panel }; if (t) v.joy = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; if (cv.setPointerCapture) try { cv.setPointerCapture(e.pointerId); } catch (z) {} });
 cv.addEventListener('pointermove', function (e) { if (!ptr || e.pointerId !== ptr.id) { if (g && e.pointerType === 'mouse') cv.style.cursor = v.find(e.clientX, e.clientY) ? 'pointer' : 'default'; return; } ptr.x = e.clientX; ptr.y = e.clientY; if (v.joy) { var j = v.joy, dx = e.clientX - j.x, dy = e.clientY - j.y, d = Math.hypot(dx, dy); if (d > 60) { j.x += dx * (1 - 60 / d); j.y += dy * (1 - 60 / d); } var m = d < 8 ? 0 : Math.min(1, d / 40) / (d || 1); j.dx = dx * m; j.dy = dy * m; } });
 function up(e) { au.wake(); if (ptr && e.pointerId === ptr.id) { ptr = null; if (v) v.joy = null; } } cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-window.addEventListener('keydown', function (e) { if (!g || e.ctrlKey || e.metaKey || e.altKey) return; au.wake(); keys[e.code] = true; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (e.repeat) return; var n = /^(?:Digit|Numpad)([1-6])$/.exec(e.code); if (n && !v.panel) { if (!g.buy(+n[1] - 1)) au.play({ e: 'no' }); } else if (e.code === 'KeyM') { g.s.sfx = g.s.music = g.s.sfx ? 0 : 1; sound(); } else if (e.code === 'Enter' && v.panel) { if (v.panel.kind === 'back') { v.hits.some(function (h) { return h.id === 'collect' && h.arg === 1 && press(h.x + 2, h.y + 2); }); } else v.panel = null; } events(); });
+window.addEventListener('keydown', function (e) { if (!g || e.ctrlKey || e.metaKey || e.altKey) return; au.wake(); keys[e.code] = true; if (/^(Arrow|Space)/.test(e.code)) e.preventDefault(); if (e.repeat) return; var n = /^(?:Digit|Numpad)([1-6])$/.exec(e.code); if (n && !v.panel) { if (!g.buy(+n[1] - 1)) au.play({ e: 'no' }); } else if (e.code === 'KeyM') { g.s.sfx = g.s.music = g.s.sfx ? 0 : 1; sound(); } else if (e.code === 'Enter' && v.panel) { if (v.panel.kind === 'back') { v.hits.some(function (h) { return h.id === 'collect' && h.arg === 1 && press(h.x + 2, h.y + 2); }); } else if (v.panel.kind === 'won') leave(false); else { v.panel = null; if (g.mode === 'won') leave(true); } } events(); });
 window.addEventListener('keyup', function (e) { keys[e.code] = false; }); window.addEventListener('blur', function () { keys = {}; });
 window.addEventListener('resize', size); window.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 document.addEventListener('visibilitychange', function () { hidden = document.hidden; if (!g) return; keys = {}; if (hidden) save(); sound(); last = performance.now(); }); window.addEventListener('pagehide', save);

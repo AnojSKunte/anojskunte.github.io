@@ -31,6 +31,7 @@ P.play = function (e) {
   else if (e.e === 'honk') { this.tone(330, t, 0.2, 'sawtooth', e.me ? 0.2 : 0.05, 290); this.tone(415, t, 0.2, 'square', e.me ? 0.08 : 0.02, 360); }
   else if (e.e === 'rewind') { this.noise(0.85, 300, 3200, 0.16); this.tone(180, t, 0.8, 'sine', 0.16, 720); for (i = 0; i < 9; i++) this.tone(note(12 - i), t + i * 0.08, 0.07, 'square', 0.035); if (e.best) [7, 9, 12, 14].forEach(function (k, j) { this.tone(note(k), t + 0.25 + j * 0.08, 0.3, 'triangle', 0.24); }, this); }
   else if (e.e === 'buy') { this.tone(note(7), t, 0.1, 'triangle', 0.3); this.tone(note(11), t + 0.07, 0.18, 'triangle', 0.3); }
+  else if (e.e === 'win') { [5, 7, 9, 10, 12, 14, 17].forEach(function (k, j) { this.tone(note(k), t + j * 0.1, 0.5, 'triangle', 0.3); this.tone(note(k - 5), t + j * 0.1, 0.5, 'sine', 0.2); }, this); this.noise(1.6, 300, 1500, 0.16, t + 0.8); }
   else if (e.e === 'goal' || e.e === 'open' || e.e === 'season') [5, 7, 9, 12].forEach(function (k, j) { this.tone(note(k), t + j * 0.09, 0.4, 'triangle', 0.3); }, this);
   else if (e.e === 'click') this.tone(200, t, 0.08, 'square', 0.1, 120); else if (e.e === 'lamp') this.tone(note(8), t, 0.5, 'sine', 0.18); else if (e.e === 'no') this.tone(170, t, 0.12, 'triangle', 0.25, 130); else if (e.e === 'full') this.tone(note(6), t, 0.1, 'sine', 0.2);
 };
