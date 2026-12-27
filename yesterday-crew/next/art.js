@@ -142,25 +142,32 @@ function hat(c, h, t) {
 }
 
 /* the bean: b = {x,y,walk,mv,face,stun,cheer,nap}, col body colour, o.n how many fruit it carries */
-function bean(c, b, col, o) {
-  o = o || {}; var t = o.t || 0, id = (b.x * 0.013 + (o.hat || 0)) % 6, step = Math.sin(b.walk * 0.09), bob = b.mv ? Math.abs(step) * 5 : Math.sin(t * 3 + id * 5) * 1.2, st = b.stun > 0, hop = b.cheer > 0 ? Math.abs(Math.sin(b.cheer * 10)) * 13 : 0, f = b.face * 4, up = o.n > 0 || b.cheer > 0 || o.strain;
-  c.save(); c.translate(b.x + (o.strain ? Math.sin(t * 45) * 1.4 : 0), b.y); if (o.s) c.scale(o.s, o.s);
-  el(c, 0, 4, 20 - hop * 0.4, 8 - hop * 0.15, 'rgba(40,30,60,.24)');
-  if (o.me) { c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.ellipse(0, 4, 27, 12, 0, 0, TAU); c.stroke(); }
-  c.lineCap = 'round'; c.translate(0, -hop); var s = b.mv ? step * 6 : 0;
+/* Every pose is drawn once and kept, because a full crew is a lot of ink to put down sixty times a second. */
+var POSE = {}, poseN = 0;
+function keep(c, key, x0, y0, w, h, k, fn) { if (!maker) { fn(c); return; } var im = POSE[key]; if (!im) { if (++poseN > 320) { POSE = {}; poseN = 1; } im = POSE[key] = maker(Math.ceil(w * k), Math.ceil(h * k)); var d = im.getContext('2d'); d.scale(k, k); d.translate(-x0, -y0); fn(d); } c.drawImage(im, x0, y0, w, h); }
+function beanPose(c, col, p) { // p: s stride -3..3, up, wave, f look, eye, mouth, hat, ht hat time
+  c.lineCap = 'round'; c.lineJoin = 'round'; var s = p.s * 2, step = p.s / 3, f = p.f;
   el(c, -7, 2 + (s > 0 ? -s * 0.6 : 0), 6.5, 4.8, INK); el(c, 7, 2 + (s < 0 ? s * 0.6 : 0), 6.5, 4.8, INK);
-  c.translate(0, -bob); if (st) c.rotate(Math.sin(t * 30) * 0.18); else if (b.mv) c.rotate(b.face * 0.07); var q = b.mv ? Math.cos(b.walk * 0.18) * 0.035 : Math.sin(t * 3 + id * 5) * 0.015; c.scale(1 + q, 1 - q);
-  function arm(k) { var x0 = k * 15, y0 = -15, x1 = up ? k * 20 : k * 21 + (b.mv ? step * 3 : 0), y1 = up ? -36 + Math.sin(t * 14 + k) * (b.cheer > 0 ? 3 : 0.6) : -6 + (b.mv ? step * k * 6 : 0); c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(k * 24, (y0 + y1) / 2, x1, y1); c.lineWidth = 10.5; c.strokeStyle = INK; c.stroke(); c.lineWidth = 5.4; c.strokeStyle = col; c.stroke(); }
-  if (!up) { arm(-1); arm(1); }
+  function arm(k) { var x0 = k * 15, y0 = -15, x1 = p.up ? k * 20 : k * 21 + step * 3, y1 = p.up ? -36 + Math.sin(p.wave * TAU / 4 + k) * 3 : -6 + step * k * 6; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(k * 24, (y0 + y1) / 2, x1, y1); c.lineWidth = 10.5; c.strokeStyle = INK; c.stroke(); c.lineWidth = 5.4; c.strokeStyle = col; c.stroke(); }
+  if (!p.up) { arm(-1); arm(1); }
   rr(c, -17, -38, 34, 40, 17); c.fillStyle = col; c.fill(); c.save(); c.clip(); el(c, 6, 4, 24, 12, 'rgba(70,20,70,.13)'); el(c, 0, 0, 12, 12, 'rgba(255,255,255,.38)'); el(c, -9, -28, 9, 7, 'rgba(255,255,255,.34)', -0.5); c.restore(); rr(c, -17, -38, 34, 40, 17); c.lineWidth = 3; c.strokeStyle = INK; c.stroke();
-  if (up) { arm(-1); arm(1); }
+  if (p.up) { arm(-1); arm(1); }
   el(c, f - 11, -14.5, 3.4, 2.2, 'rgba(255,90,110,.45)'); el(c, f + 11, -14.5, 3.4, 2.2, 'rgba(255,90,110,.45)'); c.strokeStyle = INK;
-  if (st) { c.lineWidth = 2.5; [-6, 6].forEach(function (x) { c.beginPath(); c.moveTo(x + f - 3, -23); c.lineTo(x + f + 3, -17); c.moveTo(x + f + 3, -23); c.lineTo(x + f - 3, -17); c.stroke(); }); }
-  else if (b.nap || (!b.cheer && (t + id) % 3.7 < 0.12)) { c.lineWidth = 2.5; [-6, 6].forEach(function (x) { c.beginPath(); c.moveTo(x + f - 3, -19); c.lineTo(x + f + 3, -19); c.stroke(); }); }
-  else if (b.cheer > 0) { c.lineWidth = 2.8; [-6.5, 6.5].forEach(function (x) { c.beginPath(); c.arc(x + f, -18, 3.4, Math.PI, 0); c.stroke(); }); }
+  if (p.eye === 'x') { c.lineWidth = 2.5; [-6, 6].forEach(function (x) { c.beginPath(); c.moveTo(x + f - 3, -23); c.lineTo(x + f + 3, -17); c.moveTo(x + f + 3, -23); c.lineTo(x + f - 3, -17); c.stroke(); }); }
+  else if (p.eye === '-') { c.lineWidth = 2.5; [-6, 6].forEach(function (x) { c.beginPath(); c.moveTo(x + f - 3, -19); c.lineTo(x + f + 3, -19); c.stroke(); }); }
+  else if (p.eye === '^') { c.lineWidth = 2.8; [-6.5, 6.5].forEach(function (x) { c.beginPath(); c.arc(x + f, -18, 3.4, Math.PI, 0); c.stroke(); }); }
   else { el(c, f - 6, -20, 3.4, 4.7, INK); el(c, f + 6, -20, 3.4, 4.7, INK); el(c, f - 5, -21.8, 1.3, 1.7, '#fff'); el(c, f + 7, -21.8, 1.3, 1.7, '#fff'); }
-  if (b.cheer > 0) { c.beginPath(); c.arc(f, -14.5, 4.4, 0, Math.PI); c.closePath(); c.fillStyle = '#8a2f45'; c.fill(); c.lineWidth = 2; c.stroke(); } else if (!st && !b.nap) { c.lineWidth = 2; c.beginPath(); c.arc(f, -15.5, 2.6, 0.25, Math.PI - 0.25); c.stroke(); }
-  c.save(); c.translate(0, -9); hat(c, o.hat || 0, t); c.restore();
+  if (p.mouth === 'D') { c.beginPath(); c.arc(f, -14.5, 4.4, 0, Math.PI); c.closePath(); c.fillStyle = '#8a2f45'; c.fill(); c.lineWidth = 2; c.stroke(); } else if (p.mouth === ')') { c.lineWidth = 2; c.beginPath(); c.arc(f, -15.5, 2.6, 0.25, Math.PI - 0.25); c.stroke(); }
+  c.save(); c.translate(0, -9); hat(c, p.hat, p.ht); c.restore();
+}
+function bean(c, b, col, o) {
+  o = o || {}; var t = o.t || 0, h = o.hat || 0, id = (b.x * 0.013 + h) % 6, step = Math.sin(b.walk * 0.09), bob = b.mv ? Math.abs(step) * 5 : Math.sin(t * 3 + id * 5) * 1.2, st = b.stun > 0, hop = b.cheer > 0 ? Math.abs(Math.sin(b.cheer * 10)) * 13 : 0, up = !!(o.n > 0 || b.cheer > 0 || o.strain);
+  c.save(); c.translate(b.x + (o.strain ? Math.sin(t * 45) * 1.4 : 0), b.y); if (o.s) c.scale(o.s, o.s);
+  if (!o.s && !hop) keep(c, 'shade', -22, -6, 44, 20, 2, function (c) { el(c, 0, 4, 20, 8, 'rgba(40,30,60,.24)'); }); else el(c, 0, 4, 20 - hop * 0.4, 8 - hop * 0.15, 'rgba(40,30,60,.24)');
+  if (o.me) { c.lineWidth = 4; c.strokeStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.ellipse(0, 4, 27, 12, 0, 0, TAU); c.stroke(); }
+  c.translate(0, -hop - bob); if (st) c.rotate(Math.sin(t * 30) * 0.18); else if (b.mv) c.rotate(b.face * 0.07); var q = b.mv ? Math.cos(b.walk * 0.18) * 0.035 : Math.sin(t * 3 + id * 5) * 0.015; c.scale(1 + q, 1 - q);
+  var blink = b.nap || (!b.cheer && (t + id) % 3.7 < 0.12), p = { s: b.mv ? Math.round(step * 3) : 0, up: up, wave: b.cheer > 0 ? Math.floor(t * 9) % 4 : 0, f: Math.round(b.face * 2) * 2, eye: st ? 'x' : blink ? '-' : b.cheer > 0 ? '^' : 'o', mouth: b.cheer > 0 ? 'D' : !st && !b.nap ? ')' : '', hat: h, ht: h === 6 ? Math.floor(t * 23) % 4 / 4 * TAU / 18 : 0 };
+  keep(c, [col, p.s, up ? 1 : 0, p.wave, p.f, p.eye, p.mouth, h, p.ht.toFixed(2)].join(), -38, -80, 76, 92, o.s > 1.6 ? 3.6 : 2.6, function (c) { beanPose(c, col, p); });
   if (o.strain) for (var d = 0; d < 3; d++) { var dk = (t * 1.6 + d / 3) % 1, dx = (d - 1) * 16 + (d - 1) * dk * 14; c.globalAlpha = 1 - dk; c.beginPath(); c.moveTo(dx, -46 - dk * 20); c.quadraticCurveTo(dx + 5, -36 - dk * 20, dx, -34 - dk * 20); c.quadraticCurveTo(dx - 5, -36 - dk * 20, dx, -46 - dk * 20); c.fillStyle = '#8fdcf5'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = INK; c.stroke(); } c.globalAlpha = 1;
   c.restore();
 }
@@ -168,8 +175,11 @@ function stack(c, b, kind, skip, t) { // fruit carried on the head; skip is how 
   var n = b.stack.length - (skip || 0), sway = Math.max(-1, Math.min(1, (b.x - b.px) / 6)), i; b.sw = (b.sw || 0) + (sway - (b.sw || 0)) * 0.15;
   var gap = n > 10 ? 9 : 13; for (i = 0; i < n; i++) fruit(c, kind, b.x - b.sw * i * i * 0.5 + Math.sin(t * 6 + i) * 0.8, b.y - 56 - i * gap, 11.5);
 }
-function goose(c, x, y, dir, t, vert) {
-  c.save(); c.translate(x, y); var w = Math.sin(t * 12); el(c, 0, 6, 26, 9, 'rgba(40,30,60,.24)'); c.rotate(w * 0.05); if (!vert) c.scale(dir, 1);
+function goose(c, x, y, dir, t) {
+  c.save(); c.translate(x, y); var w = Math.sin(t * 12); el(c, 0, 6, 26, 9, 'rgba(40,30,60,.24)'); c.rotate(w * 0.05); c.scale(dir, 1); w = Math.round(w * 3) / 3; keep(c, 'goose' + w.toFixed(1), -44, -70, 92, 86, 2.2, function (c) { goosePose(c, w); }); c.restore();
+}
+function goosePose(c, w) {
+  c.save();
   c.lineCap = c.lineJoin = 'round'; el(c, -6, 4 + w * 3, 7, 4, '#ff9a3d'); ink(c, 2); el(c, 8, 4 - w * 3, 7, 4, '#ff9a3d'); ink(c, 2);
   poly(c, [-20, -18, -36, -26, -28, -10], '#fff'); ink(c); el(c, 0, -14, 25, 17, '#fff'); ink(c); el(c, 3, -5, 17, 6, 'rgba(120,130,180,.2)');
   c.beginPath(); c.moveTo(12, -22); c.quadraticCurveTo(17, -44, 14, -48); c.lineWidth = 16; c.strokeStyle = INK; c.stroke(); c.lineWidth = 10; c.strokeStyle = '#fff'; c.stroke();
@@ -233,5 +243,5 @@ function icon(c, id, x, y, s) {
   else if (id === 'x') { c.lineWidth = 5; c.beginPath(); c.moveTo(-8, -8); c.lineTo(8, 8); c.moveTo(8, -8); c.lineTo(-8, 8); c.stroke(); }
   c.restore();
 }
-root.YA = { LOOK: LOOK, INK: INK, HATS: HATS, rr: rr, el: el, hue: hue, ground: ground, fruit: fruit, hat: hat, bean: bean, stack: stack, face: face, beast: beast, BEAST: BEAST, PROP: PROP, SCENE: SCENE, setMaker: function (f) { maker = f; STAMP = {}; }, poly: poly, ink: ink, goose: goose, coin: coin, icon: icon, TAU: TAU };
+root.YA = { LOOK: LOOK, INK: INK, HATS: HATS, rr: rr, el: el, hue: hue, ground: ground, fruit: fruit, hat: hat, bean: bean, stack: stack, face: face, beast: beast, BEAST: BEAST, PROP: PROP, SCENE: SCENE, keep: keep, setMaker: function (f) { maker = f; STAMP = {}; POSE = {}; poseN = 0; }, poly: poly, ink: ink, goose: goose, coin: coin, icon: icon, TAU: TAU };
 })(typeof window !== 'undefined' ? window : globalThis);

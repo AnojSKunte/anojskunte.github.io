@@ -30,7 +30,7 @@ function frame(now) {
   state(); au.farm = g.fi; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
 }
 function pace(dt) { // on a slow machine, draw fewer pixels so that it stays smooth
-  if (dt > 0.09) return; seen++; slow += dt; if (seen < 90) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 1) { cap = Math.max(1, D * 0.8); size(); } }
+  if (dt > 1.5) return; seen++; slow += dt; if (seen < 90 && (slow < 2.2 || seen < 6)) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 0.75) { cap = Math.max(0.75, D * (ms > 45 ? 0.6 : 0.8)); size(); } }
 function events() {
   var q = g.ev; g.ev = []; for (var i = 0; i < q.length; i++) { var e = q[i]; v.on(e); au.play(e); if (e.e === 'rewind') { save(); if (g.s.won[0]) rest(); } else if (e.e === 'open' || e.e === 'season') { YP.happy(); save(); } else if (e.e === 'goal' && e.hat) v.newHat = true; else if (e.e === 'win') { YP.happy(); save(); } }
 }
