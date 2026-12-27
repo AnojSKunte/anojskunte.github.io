@@ -19,11 +19,14 @@ P.play = function (e) {
   if (!this.c || !this.sfx || this.hush) return; var t = this.c.currentTime, i, now = t;
   if (!e.me && (e.e === 'pick' || e.e === 'sell' || e.e === 'honk')) { if (now - (this.lastE || 0) < 0.09) return; this.lastE = now; }
   if (e.e === 'pick') { this.tone(note(e.n + 4), t, 0.13, 'triangle', e.me ? 0.35 : 0.05); if (e.me) { this.tone(note(e.n + 9), t + 0.02, 0.09, 'sine', 0.12); this.noise(0.05, 2600, 1200, 0.12); } }
+  else if (e.e === 'burp') { var b0 = [92, 80, 210, 74, 130, 62][e.k || 0], c = this.c, o = c.createOscillator(), l = c.createOscillator(), lg = c.createGain(), g = c.createGain(), fl = c.createBiquadFilter(); o.type = 'sawtooth'; l.type = 'square'; l.frequency.setValueAtTime(34, t); l.frequency.linearRampToValueAtTime(19, t + 0.8); lg.gain.value = b0 * 0.28; o.frequency.setValueAtTime(b0 * 1.25, t); o.frequency.linearRampToValueAtTime(b0 * 0.8, t + 0.85); fl.type = 'lowpass'; fl.frequency.setValueAtTime(500, t); fl.frequency.linearRampToValueAtTime(1500, t + 0.25); fl.frequency.linearRampToValueAtTime(420, t + 0.85); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.5, t + 0.07); g.gain.linearRampToValueAtTime(0.0001, t + 0.9); l.connect(lg); lg.connect(o.frequency); o.connect(fl); fl.connect(g); g.connect(this.sg); o.start(t); l.start(t); o.stop(t + 1); l.stop(t + 1); }
+  else if (e.e === 'star') { this.tone(note(9 + e.n * 2), t, 0.5, 'triangle', 0.4); this.tone(note(14 + e.n * 2), t + 0.05, 0.4, 'sine', 0.25); }
+  else if (e.e === 'combo') { if (e.n > 2 || e.me) for (i = 0; i < Math.min(6, e.n); i++) this.tone(note(6 + e.n + i), t + 0.05 + i * 0.05, 0.16, 'square', 0.06); }
   else if (e.e === 'ting') { if (t - (this.lastT || 0) < 0.03) return; this.lastT = t; this.tone(1568 + Math.random() * 90, t, 0.12, 'sine', 0.13); this.tone(2349, t + 0.015, 0.1, 'sine', 0.07); }
   else if (e.e === 'tick') { this.tone(e.n === 1 ? 1175 : 880, t, 0.09, 'square', 0.07); this.tone(e.n === 1 ? 587 : 440, t, 0.14, 'triangle', 0.2); }
   else if (e.e === 'whoosh') this.noise(0.4, 500, 2600, 0.22);
   else if (e.e === 'go') this.noise(0.25, 900, 2400, 0.1);
-  else if (e.e === 'sell') { var n = Math.min(e.n, 8); if (!e.me) this.tone(note(9), t, 0.12, 'sine', 0.07); else for (i = 0; i < n; i++) this.tone(note(5 + i), t + i * 0.045, 0.16, 'triangle', 0.3); }
+  else if (e.e === 'sell') { if (e.me) for (i = 0; i < Math.min(5, e.n); i++) this.noise(0.05, 700, 300, 0.3, t + 0.24 + i * 0.07); var n = Math.min(e.n, 8); if (!e.me) this.tone(note(9), t, 0.12, 'sine', 0.07); else for (i = 0; i < n; i++) this.tone(note(5 + i), t + i * 0.045, 0.16, 'triangle', 0.3); }
   else if (e.e === 'gold') for (i = 0; i < 6; i++) this.tone(note(10 + i * 2), t + i * 0.05, 0.25, 'sine', 0.22);
   else if (e.e === 'giant') { this.noise(0.5, 400, 2200, 0.2); this.tone(180, t, 0.6, 'triangle', 0.3, 620); }
   else if (e.e === 'land') { this.tone(110, t, 0.4, 'sine', 0.8, 42); this.noise(0.3, 900, 180, 0.4); for (i = 0; i < 6; i++) this.tone(note(5 + i * 2), t + 0.05 + i * 0.055, 0.35, 'triangle', 0.26); }

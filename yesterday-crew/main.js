@@ -1,7 +1,7 @@
 /* Page glue: size, input, saving, the clock. */
 (function () {
 'use strict';
-var cv = document.getElementById('c'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, keys = {}, g, v, au = new YS.Audio(), acc = 0, last = 0, hidden = false, hold = false, live = false, ptr = null, saveT = 0, cap = 2, slow = 0, seen = 0;
+var cv = document.getElementById('c'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, keys = {}, g, v, au = new YS.Audio(), acc = 0, last = 0, hidden = false, hold = false, live = false, ptr = null, saveT = 0, cap = 2, slow = 0, seen = 0, easy = 0, back = 0;
 function mk(w, h) { var x = document.createElement('canvas'); x.width = w; x.height = h; return x; }
 function size() { W = Math.max(280, window.innerWidth || 800); H = Math.max(200, window.innerHeight || 450); D = Math.min(cap, window.devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D); if (v) v.dpr = D; }
 function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -11,7 +11,7 @@ function sound() { au.sfx = !!g.s.sfx; au.music = !!g.s.music; au.hush = YP.mute
 function state() { var on = !!g && !v.panel && !hold; if (on !== live) { live = on; if (on) YP.start(); else YP.stop(); } }
 
 function begin() {
-  var s = good(YP.load()), fresh = !s; g = new YC.Game(s || YC.newSave(), (Date.now() & 0xfffffff) | 1); v = new YV.View(g, mk); v.ads = YP.ads; v.dpr = D; v.snd = function (e) { au.play(e); }; s = g.s; YP.onMute = function () { v.ads = YP.ads; sound(); };
+  var s = good(YP.load()), fresh = !s; g = new YC.Game(s || YC.newSave(), (Date.now() & 0xfffffff) | 1); v = new YV.View(g, mk); v.ads = YP.ads; v.dpr = D; v.dayKey = today(); v.snd = function (e) { au.play(e); }; s = g.s; YP.onMute = function () { v.ads = YP.ads; sound(); };
   var sec = s.seen ? (Date.now() - s.seen) / 1000 : 0, off = sec > 120 ? g.away(sec) : 0, gift = 0, t = today();
   if (!fresh && s.gift !== t) { var y = new Date(Date.now() - 864e5), ys = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate(); s.streak = s.gift === ys ? s.streak + 1 : 1; gift = Math.max(20, g.perSec(true) * 240 * Math.min(7, s.streak)); } s.gift = t;
   if (off + gift >= 1 && !fresh) v.panel = { kind: 'back', title: 'Your yesterdays kept working', line: (sec > 5400 ? Math.round(sec / 3600) + ' hours away' : Math.max(1, Math.round(sec / 60)) + ' minutes away') + (gift ? '  +  day ' + s.streak + ' gift' : ''), v: off + gift };
@@ -25,24 +25,34 @@ function dir() {
 }
 function frame(now) {
   requestAnimationFrame(frame); var dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (hidden) return; pace(dt);
-  if (!v.panel && !hold) { acc += dt; while (acc >= YC.DT) { acc -= YC.DT; g.step(dir()); if (g.mode !== 'rewind' && g.n % 15 === 0) g.checkGoal(); } events(); }
+  if (!v.panel && !hold) { acc += dt * waiting(dt); while (acc >= YC.DT) { acc -= YC.DT; g.step(dir()); if (g.mode !== 'rewind' && g.n % 15 === 0) g.checkGoal(); } events(); }
   if ((saveT += dt) > 10) { saveT = 0; save(); }
-  state(); au.farm = g.s.farm; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
+  state(); au.farm = g.fi; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
+}
+/* Holding a button until sunset is a plan, not a pastime: stand still on one and the rest of the day hurries by. */
+var stillT = 0, ff = 1;
+function waiting(dt) {
+  var d = dir(), m = g.me, on = g.mode === 'day' && !d.x && !d.y && !m.gone && !m.stack.length && (near(g.btn, 46) || near(g.lamps, 46) || near(g.giants, 90)); stillT = on ? stillT + dt : 0;
+  function near(a, r) { return a.some(function (q) { return q.on !== false && Math.hypot(q.x - m.x, q.y - m.y) < r; }); }
+  ff += ((stillT > 1.6 ? 3.2 : 1) - ff) * Math.min(1, dt * (on ? 4 : 14)); if (!on && ff < 1.1) ff = 1; v.ff = ff; return ff;
 }
 function pace(dt) { // on a slow machine, draw fewer pixels so that it stays smooth
-  if (dt > 0.09) return; seen++; slow += dt; if (seen < 90) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 1) { cap = Math.max(1, D * 0.8); size(); } }
+  if (dt > 1.5) return; seen++; slow += dt; if (seen < 90 && (slow < 2.2 || seen < 6)) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 0.75) { cap = Math.max(0.75, D * (ms > 45 ? 0.6 : 0.8)); easy = 0; size(); } else if (ms < 17.6 && cap < 2 && D < (window.devicePixelRatio || 1) && back < 3) { if (++easy > 5) { easy = 0; back++; cap = Math.min(2, D * 1.25); size(); } } else easy = 0; }
 function events() {
   var q = g.ev; g.ev = []; for (var i = 0; i < q.length; i++) { var e = q[i]; v.on(e); au.play(e); if (e.e === 'rewind') { save(); if (g.s.won[0]) rest(); } else if (e.e === 'open' || e.e === 'season') { YP.happy(); save(); } else if (e.e === 'goal' && e.hat) v.newHat = true; else if (e.e === 'win') { YP.happy(); save(); } }
 }
-function leave(stay) { v.panel = null; v.win = null; g.next(stay); if (stay) v.enter(); save(); }
+function leave(stay) { var d = g.daily; v.panel = null; v.win = null; g.next(stay); if (stay || d) v.enter(); save(); }
 function rest() { YP.ad('midgame', pause, resume); } // only ever while the day is rewinding
 function pause() { hold = true; sound(); } function resume() { hold = false; sound(); }
 function press(x, y) {
   var h = v.find(x, y); if (!h) return false; var s = g.s, id = h.id;
   if (id === 'buy') { if (!g.buy(h.arg)) au.play({ e: 'no' }); }
-  else if (id === 'farm') { if (h.arg !== s.farm && g.mode !== 'won') { g.go(h.arg); v.enter(); au.play({ e: 'whoosh' }); } }
-  else if (id === 'open') { au.play({ e: 'no' }); v.toast('Fill the cart at ' + YC.FARMS[g.s.open - 1].name + ' first'); }
+  else if (id === 'farm') { if (g.mode === 'won') {} else if (h.arg === s.farm) { if (s.won[s.farm] && !g.live()) v.panel = { kind: 'again' }; } else { g.go(h.arg); v.enter(); au.play({ e: 'whoosh' }); } }
+  else if (id === 'open') { au.play({ e: 'no' }); v.toast('Feed ' + YC.FARMS[g.s.open - 1].who + ' first'); }
   else if (id === 'next' || id === 'stay') leave(id === 'stay');
+  else if (id === 'again') { v.panel = null; v.win = null; g.redo(); v.enter(); au.play({ e: 'whoosh' }); save(); }
+  else if (id === 'daily') { v.dayKey = today(); v.panel = { kind: 'daily' }; } else if (id === 'startdaily') { v.panel = null; g.startDaily(v.dayKey); v.enter(); v.big = { a: YC.TWIST[s.dl.tw].t, b: YC.TWIST[s.dl.tw].d, t: 3.4, m: 3.4 }; au.play({ e: 'open' }); save(); }
+  else if (id === 'leavedaily') { if (g.mode !== 'won') { g.leaveDaily(); v.enter(); au.play({ e: 'whoosh' }); save(); } }
   else if (id === 'sound') { s.sfx = s.sfx ? 0 : 1; if (!v.panel) s.music = s.sfx; sound(); save(); } else if (id === 'music') { s.music = s.music ? 0 : 1; sound(); save(); }
   else if (id === 'menu') { v.panel = { kind: 'menu' }; v.newHat = false; } else if (id === 'close') { v.panel = null; if (g.mode === 'won') leave(true); } else if (id === 'hat') { s.hat = h.arg; save(); }
   else if (id === 'askseason') v.panel = { kind: 'season' }; else if (id === 'season') { v.panel = null; g.season(); }
