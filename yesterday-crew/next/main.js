@@ -1,7 +1,7 @@
 /* Page glue: size, input, saving, the clock. */
 (function () {
 'use strict';
-var cv = document.getElementById('c'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, keys = {}, g, v, au = new YS.Audio(), acc = 0, last = 0, hidden = false, hold = false, live = false, ptr = null, saveT = 0, cap = 2, slow = 0, seen = 0;
+var cv = document.getElementById('c'), c = cv.getContext('2d'), W = 0, H = 0, D = 1, keys = {}, g, v, au = new YS.Audio(), acc = 0, last = 0, hidden = false, hold = false, live = false, ptr = null, saveT = 0, cap = 2, slow = 0, seen = 0, easy = 0, back = 0;
 function mk(w, h) { var x = document.createElement('canvas'); x.width = w; x.height = h; return x; }
 function size() { W = Math.max(280, window.innerWidth || 800); H = Math.max(200, window.innerHeight || 450); D = Math.min(cap, window.devicePixelRatio || 1); cv.width = Math.round(W * D); cv.height = Math.round(H * D); if (v) v.dpr = D; }
 function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -30,7 +30,7 @@ function frame(now) {
   state(); au.farm = g.fi; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
 }
 function pace(dt) { // on a slow machine, draw fewer pixels so that it stays smooth
-  if (dt > 1.5) return; seen++; slow += dt; if (seen < 90 && (slow < 2.2 || seen < 6)) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 0.75) { cap = Math.max(0.75, D * (ms > 45 ? 0.6 : 0.8)); size(); } }
+  if (dt > 1.5) return; seen++; slow += dt; if (seen < 90 && (slow < 2.2 || seen < 6)) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 0.75) { cap = Math.max(0.75, D * (ms > 45 ? 0.6 : 0.8)); easy = 0; size(); } else if (ms < 17.6 && cap < 2 && D < (window.devicePixelRatio || 1) && back < 3) { if (++easy > 5) { easy = 0; back++; cap = Math.min(2, D * 1.25); size(); } } else easy = 0; }
 function events() {
   var q = g.ev; g.ev = []; for (var i = 0; i < q.length; i++) { var e = q[i]; v.on(e); au.play(e); if (e.e === 'rewind') { save(); if (g.s.won[0]) rest(); } else if (e.e === 'open' || e.e === 'season') { YP.happy(); save(); } else if (e.e === 'goal' && e.hat) v.newHat = true; else if (e.e === 'win') { YP.happy(); save(); } }
 }
