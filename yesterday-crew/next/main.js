@@ -25,9 +25,16 @@ function dir() {
 }
 function frame(now) {
   requestAnimationFrame(frame); var dt = Math.min(0.1, (now - last) / 1000 || 0); last = now; if (hidden) return; pace(dt);
-  if (!v.panel && !hold) { acc += dt; while (acc >= YC.DT) { acc -= YC.DT; g.step(dir()); if (g.mode !== 'rewind' && g.n % 15 === 0) g.checkGoal(); } events(); }
+  if (!v.panel && !hold) { acc += dt * waiting(dt); while (acc >= YC.DT) { acc -= YC.DT; g.step(dir()); if (g.mode !== 'rewind' && g.n % 15 === 0) g.checkGoal(); } events(); }
   if ((saveT += dt) > 10) { saveT = 0; save(); }
   state(); au.farm = g.fi; au.crew = g.bodies.length - 1; au.rush = g.mode === 'day' && g.dayLen() - g.t < 3; au.tick(); c.setTransform(D, 0, 0, D, 0, 0); v.draw(c, W, H, dt);
+}
+/* Holding a button until sunset is a plan, not a pastime: stand still on one and the rest of the day hurries by. */
+var stillT = 0, ff = 1;
+function waiting(dt) {
+  var d = dir(), m = g.me, on = g.mode === 'day' && !d.x && !d.y && !m.gone && !m.stack.length && (near(g.btn, 46) || near(g.lamps, 46) || near(g.giants, 90)); stillT = on ? stillT + dt : 0;
+  function near(a, r) { return a.some(function (q) { return q.on !== false && Math.hypot(q.x - m.x, q.y - m.y) < r; }); }
+  ff += ((stillT > 1.6 ? 3.2 : 1) - ff) * Math.min(1, dt * (on ? 4 : 14)); if (!on && ff < 1.1) ff = 1; v.ff = ff; return ff;
 }
 function pace(dt) { // on a slow machine, draw fewer pixels so that it stays smooth
   if (dt > 1.5) return; seen++; slow += dt; if (seen < 90 && (slow < 2.2 || seen < 6)) return; var ms = slow / seen * 1000; seen = slow = 0; if (ms > 21 && D > 0.75) { cap = Math.max(0.75, D * (ms > 45 ? 0.6 : 0.8)); easy = 0; size(); } else if (ms < 17.6 && cap < 2 && D < (window.devicePixelRatio || 1) && back < 3) { if (++easy > 5) { easy = 0; back++; cap = Math.min(2, D * 1.25); size(); } } else easy = 0; }
