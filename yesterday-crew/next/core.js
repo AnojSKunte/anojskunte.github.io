@@ -257,6 +257,10 @@ P.lift = function () {
     } } else g.hold = Math.max(0, g.hold - DT);
   }
 };
+P.note = function () { // a day spent waiting is not a wasted day: say what it built
+  var m = this.me, g = this.giants.filter(function (q) { return q.on && Math.hypot(m.x - q.x, m.y - q.y) < 104; })[0]; if (g) return { k: 'giant', have: Math.min(g.n, g.have), n: g.n };
+  if (this.today < this.need() * 0.8) { if (this.btn.some(function (q) { return Math.hypot(m.x - q.x, m.y - q.y) < 50; })) return { k: 'btn' }; if (this.lamps.some(function (q) { return Math.hypot(m.x - q.x, m.y - q.y) < 56; })) return { k: 'lamp' }; } return null;
+};
 P.gain = function (v) { var s = this.s; s.coins += v; s.run += v; s.total += v; };
 P.count = function (k, n) { var a = this.s.stat; a[k] = (a[k] || 0) + n; };
 P.goalVal = function (k) {
@@ -296,7 +300,7 @@ P.endDay = function () {
     var rec = { d: s.day, p: this.pts.concat([Math.round(me.x), Math.round(me.y)]), e: me.earn, h: me.help, hat: s.hat, k: this.picks, n: day1 };
     if (c.length < this.crewCap()) { c.push(rec); res = 'join'; per += me.earn; } else { if (D) D.trial = rec; else s.trial[fi] = rec; res = 'trial'; }
   }
-  if (!D) s.per[fi] = per; this.last = { res: res, hired: hired, out: out, trial: tr && !hired ? tr.d : null, day: s.day, tot: tot, mine: me.earn, best: s.day > 3 && tot > top * 1.1, today: this.today, need: this.need(), won: !this.live() }; s.tries = s.tries || []; if (this.live()) { if (D) D.tries++; else s.tries[fi] = (s.tries[fi] || 0) + 1; }
+  if (!D) s.per[fi] = per; this.last = { res: res, hired: hired, out: out, trial: tr && !hired ? tr.d : null, day: s.day, tot: tot, mine: me.earn, best: s.day > 3 && tot > top * 1.1, today: this.today, need: this.need(), won: !this.live(), note: this.note() }; s.tries = s.tries || []; if (this.live()) { if (D) D.tries++; else s.tries[fi] = (s.tries[fi] || 0) + 1; }
   s.day++; this.mode = 'rewind'; this.rw = this.rwT = s.day === 2 ? 2 : 1; this.emit('rewind', this.last);
 };
 P.buy = function (i) { var c = this.cost(i), s = this.s; if (s.coins < c) return false; s.coins -= c; s.up[UPS[i].id]++; this.count('buy', 1); this.emit('buy', { i: i }); return true; };

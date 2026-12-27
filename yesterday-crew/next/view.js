@@ -41,7 +41,7 @@ V.on = function (e) { // game events become things you see
   else if (e.e === 'lamp') this.burst(e.x, e.y - 100, 10, '#ffe28a', 170, 's');
   else if (e.e === 'tick') this.tickT = 1;
   else if (e.e === 'rewind') {
-    this.day = { d: e.day, tot: e.tot, best: e.best }; this.flies = [];
+    this.day = { d: e.day, tot: e.tot, best: e.best, note: e.note }; this.flies = [];
     this.day.n = e.today; this.day.need = e.need; this.day.won = e.won; this.quip = null; this.quipT = Math.random();
     if (e.day === 1) this.big = { a: this.g.f.who + ' is still hungry.', b: 'Do today again, with yesterday\'s you.', t: 2.1, m: 2.1 };
     else if (e.res === 'join' && this.shop && e.day % 5) return;
@@ -207,7 +207,7 @@ V.rewindClock = function (c, L) {
   var g = this.g, k = 1 - g.rw / g.rwT, a = Math.min(1, k * 6, (1 - k) * 6), u = L.u, x = L.rw / 2, y = L.ry + L.rh * (this.big ? 0.62 : 0.46), R = 50 * u * (0.7 + 0.3 * back(k * 4)), i, d = this.day; c.save(); c.globalAlpha = a; c.translate(x, y);
   el(c, 0, 4 * u, R, R, INK); el(c, 0, 0, R, R, '#fffaf0'); A.ink(c, 5 * u); el(c, 0, 0, R * 0.84, R * 0.84, '#ffe7b0'); for (i = 0; i < 12; i++) { c.save(); c.rotate(i * TAU / 12); rr(c, -1.5 * u, -R * 0.78, 3 * u, R * 0.14, 1.5 * u); c.fillStyle = INK; c.fill(); c.restore(); }
   c.lineCap = 'round'; c.strokeStyle = INK; c.save(); c.rotate(-ease(k) * TAU * 3); c.lineWidth = 5 * u; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -R * 0.62); c.stroke(); c.restore(); c.save(); c.rotate(-ease(k) * TAU + 1); c.lineWidth = 7 * u; c.strokeStyle = '#ff6f52'; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -R * 0.42); c.stroke(); c.restore(); el(c, 0, 0, 5 * u, 5 * u, INK);
-  if (d && d.d > 1) { var tx = d.won ? '+' + fmt(d.tot) + ' coins' : d.n > d.need * 0.8 ? 'So close! ' + Math.floor(d.n) + ' of ' + d.need : 'Still hungry: ' + Math.floor(d.n) + ' of ' + d.need; F(c, 22 * u); var w = c.measureText(tx).width + 34 * u; chip(c, -w / 2, R + 14 * u, w, 36 * u, !d.won && d.n > d.need * 0.8 ? '#ffd447' : '#fffaf0'); F(c, 22 * u, INK, 'center'); c.fillText(tx, 0, R + 33 * u); } c.restore();
+  if (d && d.d > 1) { var tx = d.won ? '+' + fmt(d.tot) + ' coins' : d.n > d.need * 0.8 ? 'So close! ' + Math.floor(d.n) + ' of ' + d.need : d.note ? d.note.k === 'giant' ? d.note.have + ' of ' + d.note.n + ' yous at the giant!' : d.note.k === 'btn' ? 'Button held. Tomorrow, cross!' : 'Lamp lit. Tomorrow, pick!' : 'Still hungry: ' + Math.floor(d.n) + ' of ' + d.need; F(c, 22 * u); var w = c.measureText(tx).width + 34 * u; chip(c, -w / 2, R + 14 * u, w, 36 * u, !d.won && d.n > d.need * 0.8 ? '#ffd447' : '#fffaf0'); F(c, 22 * u, INK, 'center'); c.fillText(tx, 0, R + 33 * u); } c.restore();
 };
 V.drawTitle = function (c, L, dt) {
   var a = ease(this.titleA), u = L.u, w = L.w, h = L.h, t = this.t, i, self = this, big = Math.min(L.port ? 92 * u : 96 * u, h * (h < 460 ? 0.15 : 0.175)), cy = L.port ? h * 0.2 : h * 0.12; c.save(); c.globalAlpha = a; c.translate(0, (a - 1) * 60);
