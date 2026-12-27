@@ -32,7 +32,7 @@ function frame(now) {
 /* Holding a button until sunset is a plan, not a pastime: stand still on one and the rest of the day hurries by. */
 var stillT = 0, ff = 1;
 function waiting(dt) {
-  var d = dir(), m = g.me, on = g.mode === 'day' && !d.x && !d.y && !m.gone && !m.stack.length && (near(g.btn, 46) || near(g.lamps, 46) || near(g.giants, 90)); stillT = on ? stillT + dt : 0;
+  var d = dir(), m = g.me, on = g.mode === 'day' && !d.x && !d.y && !m.gone && (near(g.btn, 46) || near(g.lamps, 46) || near(g.giants, 90)); stillT = on ? stillT + dt : 0;
   function near(a, r) { return a.some(function (q) { return q.on !== false && Math.hypot(q.x - m.x, q.y - m.y) < r; }); }
   ff += ((stillT > 1.6 ? 3.2 : 1) - ff) * Math.min(1, dt * (on ? 4 : 14)); if (!on && ff < 1.1) ff = 1; v.ff = ff; return ff;
 }
